@@ -4,43 +4,50 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Sparkles, Compass, CheckCircle2, ArrowRight, RotateCcw, ShoppingBag } from "lucide-react";
-import { CrystalProduct, IntentionType, ZodiacType, CrystalCategory } from "@/types/crystal-ecommerce";
+import { X, Sparkles, Compass, ArrowRight, RotateCcw, MessageSquare } from "lucide-react";
+import { CrystalProduct, IntentionType, ZodiacType } from "@/types/crystal-ecommerce";
 import { crystalProducts, allIntentions, allZodiacs } from "@/lib/data/crystal-products";
-import { useCart } from "@/context/CartContext";
 
 interface CrystalFinderModalProps {
   isOpen: boolean;
   onClose: () => void;
+  products?: CrystalProduct[];
 }
 
-export default function CrystalFinderModal({ isOpen, onClose }: CrystalFinderModalProps) {
-  const { addToCart } = useCart();
+export default function CrystalFinderModal({ isOpen, onClose, products }: CrystalFinderModalProps) {
+  const sourceProducts = products && products.length > 0 ? products : crystalProducts;
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [selectedIntention, setSelectedIntention] = useState<IntentionType | "">("");
   const [selectedZodiac, setSelectedZodiac] = useState<ZodiacType | "">("");
   const [selectedForm, setSelectedForm] = useState<"wearable" | "space" | "any">("any");
-  const [addedIds, setAddedIds] = useState<string[]>([]);
 
   const handleReset = () => {
     setStep(1);
     setSelectedIntention("");
     setSelectedZodiac("");
     setSelectedForm("any");
-    setAddedIds([]);
   };
 
   const getRecommendedProducts = (): CrystalProduct[] => {
-    let results = [...crystalProducts];
+    let results = [...sourceProducts];
 
     if (selectedIntention) {
-      results = results.filter(p => p.intention.includes(selectedIntention as IntentionType));
+      const intentMatches = results.filter(p => p.intention.includes(selectedIntention as IntentionType));
+      if (intentMatches.length > 0) {
+        results = intentMatches;
+      }
     }
 
     if (selectedForm === "wearable") {
-      results = results.filter(p => p.category === "bracelets");
+      const wearableMatches = results.filter(p =>
+        p.category === "bracelets" || p.categoryName.toLowerCase().includes("jewelry") || p.name.toLowerCase().includes("bracelet")
+      );
+      if (wearableMatches.length > 0) results = wearableMatches;
     } else if (selectedForm === "space") {
-      results = results.filter(p => p.category !== "bracelets");
+      const spaceMatches = results.filter(p =>
+        p.category !== "bracelets" && !p.name.toLowerCase().includes("bracelet")
+      );
+      if (spaceMatches.length > 0) results = spaceMatches;
     }
 
     if (selectedZodiac && selectedZodiac !== "All Signs") {
@@ -51,15 +58,10 @@ export default function CrystalFinderModal({ isOpen, onClose }: CrystalFinderMod
     }
 
     if (results.length === 0) {
-      return crystalProducts.slice(0, 2);
+      return sourceProducts.slice(0, 2);
     }
 
     return results.slice(0, 2);
-  };
-
-  const handleAddMatchToCart = (product: CrystalProduct) => {
-    addToCart(product, 1, product.beadSize, `Matched via Crystal Finder (${selectedIntention || "General"})`);
-    setAddedIds(prev => [...prev, product.id]);
   };
 
   if (!isOpen) return null;
@@ -259,42 +261,53 @@ export default function CrystalFinderModal({ isOpen, onClose }: CrystalFinderMod
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {getRecommendedProducts().map((prod) => {
-                  const isAdded = addedIds.includes(prod.id);
+                  const whatsappMsg = `Hi Dr. Niyati, via the Crystal Matcher my intention is "${selectedIntention || "Holistic Balance"}" (${selectedZodiac || "All Signs"}). I would like to know more about "${prod.name}".`;
+                  const whatsappUrl = `https://wa.me/919316356317?text=${encodeURIComponent(whatsappMsg)}`;
                   return (
                     <div key={prod.id} className="bg-off-white rounded-2xl p-4 border border-light-gray/40 space-y-3 flex flex-col justify-between">
                       <div className="space-y-2">
-                        <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-white border border-light-gray/30">
-                          <Image src={prod.thumbnail} alt={prod.name} fill className="object-cover" />
-                        </div>
+                        <Link
+                          href={`/services/crystal-products/${prod.slug}`}
+                          onClick={onClose}
+                          className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-white border border-light-gray/30 block"
+                        >
+                          <Image
+                            src={prod.thumbnail}
+                            alt={prod.name}
+                            fill
+                            unoptimized={prod.thumbnail.startsWith("https://lh3.googleusercontent.com") || prod.thumbnail.startsWith("https://drive.google.com")}
+                            className="object-cover"
+                          />
+                        </Link>
                         <div>
                           <span className="text-[10px] text-forest-green font-semibold uppercase">{prod.categoryName}</span>
-                          <h5 className="font-heading text-xs font-bold text-deep-charcoal line-clamp-1">{prod.name}</h5>
+                          <Link href={`/services/crystal-products/${prod.slug}`} onClick={onClose}>
+                            <h5 className="font-heading text-xs font-bold text-deep-charcoal line-clamp-1 hover:text-forest-green transition-colors">
+                              {prod.name}
+                            </h5>
+                          </Link>
                           <p className="text-[11px] text-medium-gray line-clamp-2 mt-1">{prod.shortDesc}</p>
                         </div>
                       </div>
 
-                      <div className="pt-2 border-t border-light-gray/20 flex items-center justify-between">
-                        <span className="font-heading text-sm font-bold text-forest-green">₹{prod.price}</span>
-                        <button
-                          onClick={() => handleAddMatchToCart(prod)}
-                          className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1.5 transition-all cursor-pointer ${
-                            isAdded
-                              ? "bg-warm-gold text-deep-charcoal"
-                              : "bg-forest-green text-cream-white hover:bg-forest-green/95"
-                          }`}
+                      <div className="pt-2 border-t border-light-gray/20 space-y-2">
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full px-3 py-2 rounded-full text-xs font-bold flex items-center justify-center space-x-1.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white transition-all cursor-pointer"
                         >
-                          {isAdded ? (
-                            <>
-                              <CheckCircle2 size={12} />
-                              <span>Added!</span>
-                            </>
-                          ) : (
-                            <>
-                              <ShoppingBag size={12} />
-                              <span>Add to Bag</span>
-                            </>
-                          )}
-                        </button>
+                          <MessageSquare size={12} />
+                          <span>Know More on WhatsApp</span>
+                        </a>
+                        <Link
+                          href={`/services/crystal-products/${prod.slug}`}
+                          onClick={onClose}
+                          className="w-full inline-flex items-center justify-center space-x-1 text-[11px] font-semibold text-forest-green hover:underline"
+                        >
+                          <span>View Details</span>
+                          <ArrowRight size={11} />
+                        </Link>
                       </div>
                     </div>
                   );
@@ -313,7 +326,7 @@ export default function CrystalFinderModal({ isOpen, onClose }: CrystalFinderMod
                   onClick={onClose}
                   className="text-xs font-semibold text-forest-green hover:underline cursor-pointer"
                 >
-                  View Full Store Catalog →
+                  View Full Crystal Collection →
                 </button>
               </div>
             </div>
