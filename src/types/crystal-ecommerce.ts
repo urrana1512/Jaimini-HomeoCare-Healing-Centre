@@ -104,6 +104,6 @@ export interface FilterState {
   intention: IntentionType | "all";
   zodiac: ZodiacType | "all";
   priceRange: [number, number];
-  sortBy: "featured" | "price-low" | "price-high" | "rating" | "newest";
+  sortBy: "featured" | "name-asc" | "name-desc" | "price-low" | "price-high" | "rating" | "newest";
   inStockOnly: boolean;
 }
