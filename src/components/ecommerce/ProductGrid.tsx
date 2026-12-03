@@ -1,19 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { CrystalProduct } from "@/types/crystal-ecommerce";
 import ProductCard from "./ProductCard";
-import QuickViewModal from "./QuickViewModal";
 import { Sparkles, RotateCcw } from "lucide-react";
 
 interface ProductGridProps {
   products: CrystalProduct[];
+  viewMode?: "card" | "list";
   onResetFilters?: () => void;
 }
 
-export default function ProductGrid({ products, onResetFilters }: ProductGridProps) {
-  const [quickViewProduct, setQuickViewProduct] = useState<CrystalProduct | null>(null);
-
+export default function ProductGrid({
+  products,
+  viewMode = "card",
+  onResetFilters,
+}: ProductGridProps) {
   if (products.length === 0) {
     return (
       <div className="bg-white rounded-3xl p-12 border border-light-gray/40 shadow-premium-soft text-center space-y-4 my-8">
@@ -25,7 +27,7 @@ export default function ProductGrid({ products, onResetFilters }: ProductGridPro
             No crystal items match your selected filters
           </h3>
           <p className="text-xs text-medium-gray max-w-sm mx-auto">
-            Try adjusting your intention, chakra, or category filter to discover more authentic minerals.
+            Try adjusting your intention, chakra, or category filter to discover more authentic crystals.
           </p>
         </div>
         {onResetFilters && (
@@ -41,22 +43,21 @@ export default function ProductGrid({ products, onResetFilters }: ProductGridPro
     );
   }
 
-  return (
-    <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+  if (viewMode === "list") {
+    return (
+      <div className="flex flex-col gap-5">
         {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            onQuickView={(p) => setQuickViewProduct(p)}
-          />
+          <ProductCard key={product.id} product={product} viewMode="list" />
         ))}
       </div>
+    );
+  }
 
-      <QuickViewModal
-        product={quickViewProduct}
-        onClose={() => setQuickViewProduct(null)}
-      />
-    </>
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {products.map((product) => (
+        <ProductCard key={product.id} product={product} viewMode="card" />
+      ))}
+    </div>
   );
 }
