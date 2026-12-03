@@ -5,9 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowRight, MessageSquare, ChevronDown, ShoppingBag, Heart } from "lucide-react";
-import { useCart } from "@/context/CartContext";
-import { useWishlist } from "@/context/WishlistContext";
+import { Menu, X, MessageSquare, ChevronDown } from "lucide-react";
 
 const serviceDropdownItems = [
   { name: "Homeopathy Consultation", href: "/services/homeopathy" },
@@ -28,8 +26,6 @@ const navLinks = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const { openCart, cartCount } = useCart();
-  const { wishlistCount } = useWishlist();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -174,34 +170,6 @@ export default function Navbar() {
 
           {/* Desktop Actions */}
           <div className="hidden lg:flex items-center space-x-3">
-            {/* Wishlist Link */}
-            <Link
-              href="/wishlist"
-              className="relative p-2 rounded-full hover:bg-sage-green/15 text-deep-charcoal hover:text-forest-green transition-all"
-              title="Wishlist"
-            >
-              <Heart size={19} />
-              {wishlistCount > 0 && (
-                <span className="absolute top-0 right-0 w-4 h-4 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center">
-                  {wishlistCount}
-                </span>
-              )}
-            </Link>
-
-            {/* Cart Button */}
-            <button
-              onClick={openCart}
-              className="relative p-2 rounded-full hover:bg-sage-green/15 text-deep-charcoal hover:text-forest-green transition-all cursor-pointer"
-              title="View Cart"
-            >
-              <ShoppingBag size={19} />
-              {cartCount > 0 && (
-                <span className="absolute top-0 right-0 w-4 h-4 rounded-full bg-forest-green text-cream-white text-[9px] font-bold flex items-center justify-center animate-pulse">
-                  {cartCount}
-                </span>
-              )}
-            </button>
-
             {/* Desktop WhatsApp CTA */}
             <a
               href="https://wa.me/919316356317?text=Hi%20Dr.%20Niyati,%20I%20would%20like%20to%20book%20a%20consultation."
@@ -216,19 +184,6 @@ export default function Navbar() {
 
           {/* Mobile Right Controls */}
           <div className="flex items-center space-x-2 lg:hidden">
-            <button
-              onClick={openCart}
-              className="relative p-2 text-deep-charcoal hover:text-forest-green"
-              aria-label="Open Cart"
-            >
-              <ShoppingBag size={20} />
-              {cartCount > 0 && (
-                <span className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-forest-green text-cream-white text-[9px] font-bold flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
-            </button>
-
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-deep-charcoal hover:text-forest-green p-1 transition-colors"

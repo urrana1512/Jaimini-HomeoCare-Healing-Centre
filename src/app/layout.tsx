@@ -3,7 +3,6 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
-import CartDrawer from "@/components/ecommerce/CartDrawer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -38,7 +37,6 @@ export default function RootLayout({
               {children}
             </main>
             <Footer />
-            <CartDrawer />
           </WishlistProvider>
         </CartProvider>
 
