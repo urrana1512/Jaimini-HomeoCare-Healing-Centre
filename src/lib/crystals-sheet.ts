@@ -1,6 +1,12 @@
 import { CrystalProduct } from "@/types/crystal-ecommerce";
 
-export const CRYSTALS_SHEET_API_URL = process.env.CRYSTALS_SHEET_API_URL || "";
+export function getCrystalsSheetApiUrl(): string {
+  return (
+    process.env.CRYSTALS_SHEET_API_URL ||
+    process.env.NEXT_PUBLIC_CRYSTALS_SHEET_API_URL ||
+    ""
+  ).trim();
+}
 
 export interface SheetCrystalRawItem {
   rowNumber: number;
@@ -164,14 +170,18 @@ export function mapSheetItemToCrystal(
 }
 
 export async function fetchSheetCrystals(): Promise<DynamicCrystalProduct[]> {
-  if (!CRYSTALS_SHEET_API_URL) {
-    throw new Error("CRYSTALS_SHEET_API_URL environment variable is not configured.");
+  const apiUrl = getCrystalsSheetApiUrl();
+  if (!apiUrl) {
+    throw new Error("CRYSTALS_SHEET_API_URL environment variable is not configured on the server.");
   }
 
-  const response = await fetch(CRYSTALS_SHEET_API_URL, {
+  const response = await fetch(apiUrl, {
     method: "GET",
     redirect: "follow",
     cache: "no-store",
+    headers: {
+      Accept: "application/json",
+    },
   });
 
   if (!response.ok) {

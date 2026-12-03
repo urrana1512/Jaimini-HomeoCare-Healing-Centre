@@ -64,7 +64,11 @@ export default function CrystalProductsPage() {
       setCrystals(data.items || []);
     } catch (err) {
       console.error(err);
-      setFetchError("Unable to load live crystal catalog right now. Please try refreshing.");
+      setFetchError(
+        err instanceof Error && err.message
+          ? err.message
+          : "Unable to load live crystal catalog right now. Please try refreshing."
+      );
     } finally {
       setIsLoading(false);
     }
@@ -85,7 +89,11 @@ export default function CrystalProductsPage() {
       } catch (err) {
         console.error(err);
         if (active) {
-          setFetchError("Unable to load live crystal catalog right now. Please try refreshing.");
+          setFetchError(
+            err instanceof Error && err.message
+              ? err.message
+              : "Unable to load live crystal catalog right now. Please try refreshing."
+          );
         }
       } finally {
         if (active) {

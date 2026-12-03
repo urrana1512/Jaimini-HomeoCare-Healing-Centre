@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { fetchSheetCrystals } from "@/lib/crystals-sheet";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 export async function GET() {
   try {
@@ -19,11 +20,15 @@ export async function GET() {
       }
     );
   } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Unable to load crystal products from Google Sheet.";
     console.error("Failed to fetch crystals from Google Sheet:", error);
     return NextResponse.json(
       {
         success: false,
-        error: "Unable to load crystal products from Google Sheet.",
+        error: message,
         items: [],
       },
       { status: 502 }
