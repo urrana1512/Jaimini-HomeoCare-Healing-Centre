@@ -1,44 +1,30 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect, useCallback } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { motion } from "framer-motion";
 import { 
   Sparkles, 
-  Shield, 
   Moon, 
-  Truck, 
-  Star, 
-  ChevronRight, 
-  HelpCircle, 
   Compass, 
-  CheckCircle,
   Gem,
-  PackageCheck
+  MessageSquare,
+  LayoutGrid,
+  List,
+  RefreshCw
 } from "lucide-react";
 import PageHeader from "@/components/layout/PageHeader";
-import ScrollReveal from "@/components/animations/ScrollReveal";
-import ProductFilter from "@/components/ecommerce/ProductFilter";
+import ProductFilter, { DynamicFilterState } from "@/components/ecommerce/ProductFilter";
 import ProductGrid from "@/components/ecommerce/ProductGrid";
 import CrystalFinderModal from "@/components/ecommerce/CrystalFinderModal";
-import BundleBuilder from "@/components/ecommerce/BundleBuilder";
 import MoonPhaseRitual from "@/components/ecommerce/MoonPhaseRitual";
-import { crystalProducts, crystalCategories } from "@/lib/data/crystal-products";
-import { FilterState } from "@/types/crystal-ecommerce";
+import { DynamicCrystalProduct } from "@/lib/crystals-sheet";
 
-const initialFilters: FilterState = {
-  searchQuery: "",
+const initialFilters: DynamicFilterState = {
   category: "all",
-  chakra: "all",
   intention: "all",
-  zodiac: "all",
-  priceRange: [0, 5000],
-  sortBy: "featured",
-  inStockOnly: false
 };
 
-const storeFaqs = [
+const crystalFaqs = [
   {
     q: "How are Dr. Niyati Rana's crystals energized and cleansed?",
     a: "Every single piece undergoes a strict 3-stage cleansing process: first, salt-water and sound frequency clearing to release mining residues; second, overnight full-moon absorption; and third, hands-on Usui Reiki Master attunement by Dr. Niyati Rana programmed to your aura and intention."
@@ -49,20 +35,71 @@ const storeFaqs = [
   },
   {
     q: "How do I care for and recharge my crystal items at home?",
-    a: "We recommend resting your crystal jewelry on a natural Selenite charging slab or placing it under the full moon once a month. You will receive a detailed cleansing guide with every parcel."
+    a: "We recommend resting your crystal jewelry on a natural Selenite charging slab or placing it under the full moon once a month. You will receive a detailed cleansing guide with your crystal."
   },
   {
-    q: "How does the ordering and shipping process work?",
-    a: "Orders are safely packed in protective velvet pouches and shipped with express couriers across India. Orders above ₹999 qualify for FREE doorstep shipping. You can complete your order instantly via WhatsApp or online checkout."
+    q: "How can I know more or choose the right crystal for my needs?",
+    a: "Simply click the 'Know More on WhatsApp' button on any crystal item to connect directly with Dr. Niyati Rana on WhatsApp (+91 93163 56317). She will guide you personally on suitability, birth chart alignment, and custom Reiki attunement."
   }
 ];
 
 export default function CrystalProductsPage() {
-  const [filters, setFilters] = useState<FilterState>(initialFilters);
+  const [crystals, setCrystals] = useState<DynamicCrystalProduct[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [fetchError, setFetchError] = useState<string | null>(null);
+  const [filters, setFilters] = useState<DynamicFilterState>(initialFilters);
+  const [viewMode, setViewMode] = useState<"card" | "list">("card");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [isFinderOpen, setIsFinderOpen] = useState(false);
 
-  const handleFilterChange = (newFilters: Partial<FilterState>) => {
+  const loadCrystals = useCallback(async () => {
+    setIsLoading(true);
+    setFetchError(null);
+    try {
+      const res = await fetch("/api/crystals", { cache: "no-store" });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "Could not load crystal items");
+      }
+      setCrystals(data.items || []);
+    } catch (err) {
+      console.error(err);
+      setFetchError("Unable to load live crystal catalog right now. Please try refreshing.");
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    async function initLoad() {
+      try {
+        const res = await fetch("/api/crystals", { cache: "no-store" });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || "Could not load crystal items");
+        }
+        if (active) {
+          setCrystals(data.items || []);
+        }
+      } catch (err) {
+        console.error(err);
+        if (active) {
+          setFetchError("Unable to load live crystal catalog right now. Please try refreshing.");
+        }
+      } finally {
+        if (active) {
+          setIsLoading(false);
+        }
+      }
+    }
+    initLoad();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleFilterChange = (newFilters: Partial<DynamicFilterState>) => {
     setFilters(prev => ({ ...prev, ...newFilters }));
   };
 
@@ -70,58 +107,56 @@ export default function CrystalProductsPage() {
     setFilters(initialFilters);
   };
 
-  // Filter & Sort Logic
-  const filteredProducts = useMemo(() => {
-    return crystalProducts.filter((product) => {
-      // Search query
-      if (filters.searchQuery.trim()) {
-        const q = filters.searchQuery.toLowerCase();
-        const matchesName = product.name.toLowerCase().includes(q);
-        const matchesDesc = product.shortDesc.toLowerCase().includes(q) || product.description.toLowerCase().includes(q);
-        const matchesIntention = product.intention.some(i => i.toLowerCase().includes(q));
-        const matchesChakra = product.chakra.some(c => c.toLowerCase().includes(q));
-        if (!matchesName && !matchesDesc && !matchesIntention && !matchesChakra) {
-          return false;
-        }
+  // Derive Categories dynamically from active Google Sheet items
+  const dynamicCategories = useMemo(() => {
+    const map = new Map<string, { id: string; name: string; count: number }>();
+    crystals.forEach((item) => {
+      const existing = map.get(item.category);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        map.set(item.category, {
+          id: item.category,
+          name: item.categoryName,
+          count: 1,
+        });
       }
+    });
+    return Array.from(map.values());
+  }, [crystals]);
 
-      // Category
+  // Derive Healing Intentions / Crystal Types dynamically from active Google Sheet items
+  const dynamicIntentions = useMemo(() => {
+    const set = new Set<string>();
+    crystals.forEach((item) => {
+      item.intention.forEach((intn) => {
+        if (intn) set.add(intn);
+      });
+    });
+    return Array.from(set);
+  }, [crystals]);
+
+  // Filter Logic (Categories & Healing Intention only)
+  const filteredProducts = useMemo(() => {
+    return crystals.filter((product) => {
       if (filters.category !== "all" && product.category !== filters.category) {
         return false;
       }
 
-      // Chakra
-      if (filters.chakra !== "all") {
-        const hasChakra = product.chakra.includes(filters.chakra) || product.chakra.includes("All Chakras");
-        if (!hasChakra) return false;
-      }
-
-      // Intention
-      if (filters.intention !== "all" && !product.intention.includes(filters.intention)) {
-        return false;
-      }
-
-      // In stock
-      if (filters.inStockOnly && !product.inStock) {
+      if (filters.intention !== "all" && !(product.intention as string[]).includes(filters.intention)) {
         return false;
       }
 
       return true;
-    }).sort((a, b) => {
-      if (filters.sortBy === "price-low") return a.price - b.price;
-      if (filters.sortBy === "price-high") return b.price - a.price;
-      if (filters.sortBy === "rating") return b.rating - a.rating;
-      if (filters.sortBy === "newest") return b.id.localeCompare(a.id);
-      return (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0); // Featured default
     });
-  }, [filters]);
+  }, [crystals, filters.category, filters.intention]);
 
   return (
     <div className="pb-24 space-y-20 text-left bg-cream-white min-h-screen">
       {/* Page Header */}
       <PageHeader
         title="Crystal Products"
-        subtitle="Handcrafted natural gemstone jewelry, raw earth specimens, and sacred towers attuned with Usui Reiki Master frequencies."
+        subtitle="Explore handcrafted natural gemstone jewelry, raw earth specimens, and sacred towers attuned with Usui Reiki Master frequencies."
         breadcrumbs={[
           { name: "Home", href: "/" },
           { name: "Services", href: "/services" },
@@ -129,7 +164,7 @@ export default function CrystalProductsPage() {
         ]}
       />
 
-      {/* STORE HERO SECTION */}
+      {/* HERO SECTION */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="bg-gradient-to-br from-forest-green via-[#0e523e] to-forest-green text-cream-white rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
           {/* Decorative background blurs */}
@@ -140,15 +175,15 @@ export default function CrystalProductsPage() {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-xs font-semibold text-warm-gold">
                 <Sparkles size={13} />
-                <span>Reiki & Full-Moon Activated Minerals</span>
+                <span>Reiki &amp; Full-Moon Activated Minerals</span>
               </div>
 
               <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
-                Authentic Crystals for Mind, Body & Auric Balance
+                Authentic Crystals for Mind, Body &amp; Auric Balance
               </h1>
 
               <p className="text-xs md:text-sm text-cream-white/80 leading-relaxed max-w-xl">
-                Every crystal is ethically hand-selected, cleansed with sacred sound & salt water, and programmed by <strong>Dr. Niyati Rana</strong> with Usui Reiki Master energy to serve as your continuous daily shield.
+                Every crystal is ethically hand-selected, cleansed with sacred sound &amp; salt water, and programmed by <strong>Dr. Niyati Rana</strong> with Usui Reiki Master energy to serve as your continuous daily shield.
               </p>
 
               {/* Action Buttons */}
@@ -165,7 +200,7 @@ export default function CrystalProductsPage() {
                   href="#catalog"
                   className="px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 text-cream-white text-xs font-semibold tracking-wider uppercase border border-white/20 transition-all cursor-pointer"
                 >
-                  Browse Store Catalog
+                  Browse Crystal Collection
                 </a>
               </div>
 
@@ -180,8 +215,8 @@ export default function CrystalProductsPage() {
                   <span className="font-medium text-[11px] sm:text-xs">Moonlight Cleansed</span>
                 </div>
                 <div className="flex items-center space-x-2 text-xs col-span-2 sm:col-span-1">
-                  <Truck size={16} className="text-warm-gold flex-shrink-0" />
-                  <span className="font-medium text-[11px] sm:text-xs">Free Shipping &gt; ₹999</span>
+                  <MessageSquare size={16} className="text-warm-gold flex-shrink-0" />
+                  <span className="font-medium text-[11px] sm:text-xs">Direct WhatsApp Guidance</span>
                 </div>
               </div>
             </div>
@@ -202,39 +237,41 @@ export default function CrystalProductsPage() {
         </div>
       </section>
 
-      {/* QUICK CATEGORY PILLS BAR */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          {crystalCategories.map((cat) => {
-            const isSelected = filters.category === cat.id;
-            return (
-              <button
-                key={cat.id}
-                onClick={() => handleFilterChange({ category: isSelected ? "all" : cat.id })}
-                className={`p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between ${
-                  isSelected
-                    ? "bg-forest-green text-cream-white border-forest-green shadow-premium-medium scale-[1.02]"
-                    : "bg-white text-deep-charcoal border-light-gray/40 shadow-premium-soft hover:border-forest-green/40 hover:-translate-y-0.5"
-                }`}
-              >
-                <div>
-                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center mb-2.5 ${
-                    isSelected ? "bg-white/20 text-white" : "bg-forest-green/10 text-forest-green"
-                  }`}>
-                    <Sparkles size={16} />
+      {/* QUICK CATEGORY CARDS (when multiple categories exist) */}
+      {dynamicCategories.length > 1 && (
+        <section className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {dynamicCategories.map((cat) => {
+              const isSelected = filters.category === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => handleFilterChange({ category: isSelected ? "all" : cat.id })}
+                  className={`p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between ${
+                    isSelected
+                      ? "bg-forest-green text-cream-white border-forest-green shadow-premium-medium scale-[1.02]"
+                      : "bg-white text-deep-charcoal border-light-gray/40 shadow-premium-soft hover:border-forest-green/40 hover:-translate-y-0.5"
+                  }`}
+                >
+                  <div>
+                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center mb-2.5 ${
+                      isSelected ? "bg-white/20 text-white" : "bg-forest-green/10 text-forest-green"
+                    }`}>
+                      <Sparkles size={16} />
+                    </div>
+                    <h3 className="font-heading text-xs font-bold leading-snug">{cat.name}</h3>
                   </div>
-                  <h3 className="font-heading text-xs font-bold leading-snug">{cat.name}</h3>
-                </div>
-                <span className={`text-[10px] font-medium mt-3 block ${isSelected ? "text-warm-gold" : "text-medium-gray"}`}>
-                  {cat.count} items available
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+                  <span className={`text-[10px] font-medium mt-3 block ${isSelected ? "text-warm-gold" : "text-medium-gray"}`}>
+                    {cat.count} crystal {cat.count === 1 ? "item" : "items"}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
-      {/* MAIN CATALOG SECTION: FILTER + PRODUCTS */}
+      {/* MAIN CATALOG SECTION: FILTER + CARDS/LIST VIEW */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8 space-y-8" id="catalog">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-light-gray/30 pb-4">
           <div>
@@ -242,32 +279,95 @@ export default function CrystalProductsPage() {
               Curated Energy Collection
             </span>
             <h2 className="font-heading text-2xl md:text-3xl font-bold text-deep-charcoal mt-1">
-              Shop Holistic Minerals & Bracelets
+              Explore Holistic Minerals &amp; Bracelets
             </h2>
           </div>
-          <p className="text-xs text-medium-gray">
-            Showing <strong className="text-deep-charcoal">{filteredProducts.length}</strong> authentic items
-          </p>
+
+          <div className="flex flex-wrap items-center gap-4 justify-between md:justify-end">
+            <p className="text-xs text-medium-gray">
+              Showing <strong className="text-deep-charcoal">{filteredProducts.length}</strong> crystal {filteredProducts.length === 1 ? "item" : "items"}
+            </p>
+
+            {/* Cards / List View Toggle */}
+            <div
+              className="inline-flex items-center bg-white border border-light-gray/60 rounded-full p-1 shadow-premium-soft"
+              role="group"
+              aria-label="Toggle crystal view mode"
+            >
+              <button
+                type="button"
+                onClick={() => setViewMode("card")}
+                className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  viewMode === "card"
+                    ? "bg-forest-green text-cream-white shadow-premium-soft"
+                    : "text-medium-gray hover:text-deep-charcoal"
+                }`}
+              >
+                <LayoutGrid size={14} />
+                <span>Cards</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("list")}
+                className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  viewMode === "list"
+                    ? "bg-forest-green text-cream-white shadow-premium-soft"
+                    : "text-medium-gray hover:text-deep-charcoal"
+                }`}
+              >
+                <List size={14} />
+                <span>List</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Filter Controls */}
+        {/* Filter Controls (Categories & Healing Intention only) */}
         <ProductFilter
           filters={filters}
+          categories={dynamicCategories}
+          intentions={dynamicIntentions}
           onFilterChange={handleFilterChange}
           onResetFilters={handleResetFilters}
-          totalCount={crystalProducts.length}
+          totalCount={crystals.length}
         />
 
-        {/* Products Grid */}
-        <ProductGrid
-          products={filteredProducts}
-          onResetFilters={handleResetFilters}
-        />
-      </section>
-
-      {/* 3-CRYSTAL TRINITY BUNDLE BUILDER */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8">
-        <BundleBuilder />
+        {/* Loading / Error / Crystals Grid or List */}
+        {isLoading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[1, 2, 3].map((n) => (
+              <div
+                key={n}
+                className="bg-white rounded-3xl overflow-hidden border border-light-gray/40 shadow-premium-soft animate-pulse"
+              >
+                <div className="aspect-[4/3] bg-light-gray/30" />
+                <div className="p-5 space-y-3">
+                  <div className="h-3 w-24 bg-light-gray/40 rounded-full" />
+                  <div className="h-5 w-3/4 bg-light-gray/40 rounded-full" />
+                  <div className="h-12 w-full bg-light-gray/30 rounded-xl" />
+                  <div className="h-10 w-full bg-light-gray/40 rounded-full mt-2" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : fetchError ? (
+          <div className="bg-white rounded-3xl p-10 border border-light-gray/40 shadow-premium-soft text-center space-y-4">
+            <p className="text-sm text-deep-charcoal font-medium">{fetchError}</p>
+            <button
+              onClick={loadCrystals}
+              className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-forest-green text-cream-white text-xs font-semibold hover:bg-forest-green/95 cursor-pointer"
+            >
+              <RefreshCw size={13} />
+              <span>Try Again</span>
+            </button>
+          </div>
+        ) : (
+          <ProductGrid
+            products={filteredProducts}
+            viewMode={viewMode}
+            onResetFilters={handleResetFilters}
+          />
+        )}
       </section>
 
       {/* MOON PHASE & LUNAR CLEANSING RITUAL */}
@@ -287,7 +387,7 @@ export default function CrystalProductsPage() {
             </h2>
             <div className="gold-divider w-20 mx-auto" />
             <p className="text-xs text-medium-gray">
-              Every mineral in our centre undergoes complete vibrational calibration before arriving at your door.
+              Every mineral in our centre undergoes complete vibrational calibration before reaching you.
             </p>
           </div>
 
@@ -316,7 +416,7 @@ export default function CrystalProductsPage() {
               <div className="w-10 h-10 rounded-full bg-forest-green/10 text-forest-green flex items-center justify-center font-bold text-sm">
                 03
               </div>
-              <h3 className="font-heading text-sm font-bold text-deep-charcoal">Reiki & Lama Fera Activation</h3>
+              <h3 className="font-heading text-sm font-bold text-deep-charcoal">Reiki &amp; Lama Fera Activation</h3>
               <p className="text-xs text-medium-gray leading-relaxed">
                 Dr. Niyati Rana programs the stone matrix with sacred master symbols aligned to specific life intentions.
               </p>
@@ -342,13 +442,13 @@ export default function CrystalProductsPage() {
             Got Questions?
           </span>
           <h2 className="font-heading text-3xl font-bold text-deep-charcoal">
-            Crystal Store Frequently Asked Questions
+            Crystal Collection Frequently Asked Questions
           </h2>
           <div className="gold-divider w-20 mx-auto" />
         </div>
 
         <div className="space-y-4">
-          {storeFaqs.map((faq, idx) => {
+          {crystalFaqs.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
               <div
@@ -379,6 +479,7 @@ export default function CrystalProductsPage() {
       <CrystalFinderModal
         isOpen={isFinderOpen}
         onClose={() => setIsFinderOpen(false)}
+        products={crystals}
       />
     </div>
   );

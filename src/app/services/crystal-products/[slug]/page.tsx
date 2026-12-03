@@ -1,76 +1,130 @@
 "use client";
 
-import React, { useState, use } from "react";
+import React, { useState, useEffect, use } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { motion } from "framer-motion";
 import { 
-  Star, 
-  ShoppingBag, 
-  Heart, 
   ShieldCheck, 
-  Truck, 
   Sparkles, 
-  RotateCcw, 
-  Check, 
-  ArrowRight,
-  Gem,
   MessageSquare,
   ChevronRight,
-  UserCheck,
-  CheckCircle2 as CheckCircle
+  CheckCircle2 as CheckCircle,
+  ArrowLeft
 } from "lucide-react";
-import PageHeader from "@/components/layout/PageHeader";
 import ProductCard from "@/components/ecommerce/ProductCard";
-import { crystalProducts } from "@/lib/data/crystal-products";
-import { useCart } from "@/context/CartContext";
-import { useWishlist } from "@/context/WishlistContext";
+import { DynamicCrystalProduct } from "@/lib/crystals-sheet";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+const WHATSAPP_NUMBER = "919316356317";
+const FALLBACK_IMAGE = "/images/services/crystal_bracelets.png";
+
+function isRemoteDriveImage(src: string): boolean {
+  return (
+    src.startsWith("https://lh3.googleusercontent.com") ||
+    src.startsWith("https://drive.google.com")
+  );
+}
+
 export default function ProductDetailPage({ params }: PageProps) {
   const resolvedParams = use(params);
-  const product = crystalProducts.find((p) => p.slug === resolvedParams.slug);
+  const [crystals, setCrystals] = useState<DynamicCrystalProduct[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [selectedImageIdx, setSelectedImageIdx] = useState(0);
+  const [brokenImages, setBrokenImages] = useState<Record<number, boolean>>({});
+  const [selectedSize, setSelectedSize] = useState("8mm");
+  const [customIntentNote, setCustomIntentNote] = useState("");
+  const [activeTab, setActiveTab] = useState<"benefits" | "specs" | "care">("benefits");
 
-  if (!product) {
-    notFound();
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      try {
+        const res = await fetch("/api/crystals", { cache: "no-store" });
+        const data = await res.json();
+        if (active && res.ok && data.success) {
+          setCrystals(data.items || []);
+        }
+      } catch (err) {
+        console.error("Error loading crystal details:", err);
+      } finally {
+        if (active) setIsLoading(false);
+      }
+    }
+    load();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const product = crystals.find((p) => p.slug === resolvedParams.slug);
+
+  if (isLoading) {
+    return (
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 space-y-8 min-h-screen">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 animate-pulse">
+          <div className="lg:col-span-6 aspect-square rounded-3xl bg-light-gray/30" />
+          <div className="lg:col-span-6 space-y-4 pt-4">
+            <div className="h-4 w-32 bg-light-gray/40 rounded-full" />
+            <div className="h-10 w-3/4 bg-light-gray/40 rounded-2xl" />
+            <div className="h-24 w-full bg-light-gray/30 rounded-2xl" />
+            <div className="h-12 w-full bg-light-gray/40 rounded-full" />
+          </div>
+        </div>
+      </div>
+    );
   }
 
-  const { addToCart, openCart } = useCart();
-  const { isInWishlist, toggleWishlist } = useWishlist();
+  if (!product) {
+    return (
+      <div className="max-w-3xl mx-auto px-6 py-24 text-center space-y-5 min-h-[70vh] flex flex-col items-center justify-center">
+        <Sparkles size={36} className="text-forest-green opacity-60" />
+        <h1 className="font-heading text-2xl md:text-3xl font-bold text-deep-charcoal">
+          Crystal Item Not Found
+        </h1>
+        <p className="text-xs md:text-sm text-medium-gray max-w-md">
+          This crystal item may have been updated or disabled in the catalog. Explore all active crystals below.
+        </p>
+        <Link
+          href="/services/crystal-products"
+          className="inline-flex items-center space-x-2 bg-forest-green text-cream-white text-xs font-bold px-6 py-3 rounded-full hover:bg-forest-green/95 transition-all"
+        >
+          <ArrowLeft size={14} />
+          <span>Back to Crystal Products</span>
+        </Link>
+      </div>
+    );
+  }
 
-  const [selectedImageIdx, setSelectedImageIdx] = useState(0);
-  const [quantity, setQuantity] = useState(1);
-  const [selectedSize, setSelectedSize] = useState(product.beadSize || "8mm");
-  const [customIntentNote, setCustomIntentNote] = useState("");
-  const [activeTab, setActiveTab] = useState<"benefits" | "specs" | "care" | "reviews">("benefits");
-  const [added, setAdded] = useState(false);
+  const relatedProducts = crystals
+    .filter((p) => p.id !== product.id)
+    .slice(0, 3);
 
-  const isFavorited = isInWishlist(product.id);
+  const activeImageSrc = brokenImages[selectedImageIdx]
+    ? FALLBACK_IMAGE
+    : product.images[selectedImageIdx] || product.thumbnail || FALLBACK_IMAGE;
 
-  // Related products
-  const relatedProducts = crystalProducts
-    .filter((p) => p.id !== product.id && (p.category === product.category || p.chakra.some(c => product.chakra.includes(c))))
-    .slice(0, 4);
-
-  const handleAddToCart = () => {
-    addToCart(product, quantity, selectedSize, customIntentNote);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1500);
-  };
-
-  const handleBuyNow = () => {
-    addToCart(product, quantity, selectedSize, customIntentNote);
-    openCart();
+  const buildWhatsAppUrl = () => {
+    const parts = [
+      `Hi Dr. Niyati, I would like to know more about "${product.name}" (${product.categoryName}).`,
+    ];
+    if (product.beadSize) {
+      parts.push(`Preferred Bead Size: ${selectedSize}.`);
+    }
+    if (customIntentNote.trim()) {
+      parts.push(`Personal Intention / Note: ${customIntentNote.trim()}.`);
+    }
+    parts.push("Could you please share more details and guidance?");
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(parts.join(" "))}`;
   };
 
   return (
     <div className="pb-24 space-y-16 text-left bg-cream-white min-h-screen">
       {/* Breadcrumb Navigation */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-6">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center space-x-2 text-xs text-medium-gray">
           <Link href="/" className="hover:text-forest-green">Home</Link>
           <ChevronRight size={12} />
@@ -78,30 +132,37 @@ export default function ProductDetailPage({ params }: PageProps) {
           <ChevronRight size={12} />
           <span className="text-forest-green font-semibold line-clamp-1">{product.name}</span>
         </div>
+
+        <Link
+          href="/services/crystal-products"
+          className="inline-flex items-center space-x-1.5 text-xs font-semibold text-forest-green hover:text-warm-gold transition-colors"
+        >
+          <ArrowLeft size={13} />
+          <span>Back to Crystal Collection</span>
+        </Link>
       </div>
 
-      {/* PRODUCT OVERVIEW SECTION */}
+      {/* CRYSTAL OVERVIEW SECTION */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left: Gallery Column */}
           <div className="lg:col-span-6 space-y-4">
             <div className="relative aspect-square w-full rounded-3xl overflow-hidden bg-white border border-light-gray/40 shadow-premium-soft">
               <Image
-                src={product.images[selectedImageIdx] || product.thumbnail}
+                src={activeImageSrc}
                 alt={product.name}
                 fill
                 priority
+                unoptimized={isRemoteDriveImage(activeImageSrc)}
+                onError={() =>
+                  setBrokenImages((prev) => ({ ...prev, [selectedImageIdx]: true }))
+                }
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 600px"
               />
 
               {/* Badges */}
               <div className="absolute top-4 left-4 flex flex-col space-y-2 z-10">
-                {product.isBestseller && (
-                  <span className="px-3 py-1 rounded-full bg-forest-green text-cream-white text-xs font-bold tracking-wider uppercase shadow-premium-soft">
-                    Bestseller
-                  </span>
-                )}
                 {product.reikiAttuned && (
                   <span className="px-3 py-1 rounded-full bg-warm-gold text-deep-charcoal text-xs font-bold tracking-wider uppercase flex items-center space-x-1.5 shadow-premium-soft">
                     <Sparkles size={12} className="text-white" />
@@ -109,116 +170,94 @@ export default function ProductDetailPage({ params }: PageProps) {
                   </span>
                 )}
               </div>
-
-              {/* Wishlist Button */}
-              <button
-                onClick={() => toggleWishlist(product.id)}
-                className={`absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md transition-all shadow-premium-soft cursor-pointer z-10 ${
-                  isFavorited 
-                    ? "bg-red-50 text-red-500" 
-                    : "bg-white/80 text-medium-gray hover:text-deep-charcoal hover:bg-white"
-                }`}
-                title={isFavorited ? "Remove from wishlist" : "Add to wishlist"}
-              >
-                <Heart size={18} className={isFavorited ? "fill-current" : ""} />
-              </button>
             </div>
 
             {/* Thumbnails */}
             {product.images.length > 1 && (
               <div className="flex space-x-3 overflow-x-auto pb-2">
-                {product.images.map((img, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setSelectedImageIdx(idx)}
-                    className={`relative w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all flex-shrink-0 cursor-pointer ${
-                      selectedImageIdx === idx ? "border-forest-green scale-105" : "border-transparent opacity-70 hover:opacity-100"
-                    }`}
-                  >
-                    <Image src={img} alt="" fill className="object-cover" />
-                  </button>
-                ))}
+                {product.images.map((img, idx) => {
+                  const thumbSrc = brokenImages[idx] ? FALLBACK_IMAGE : img;
+                  return (
+                    <button
+                      key={idx}
+                      onClick={() => setSelectedImageIdx(idx)}
+                      className={`relative w-20 h-20 rounded-2xl overflow-hidden border-2 transition-all flex-shrink-0 cursor-pointer ${
+                        selectedImageIdx === idx ? "border-forest-green scale-105" : "border-transparent opacity-70 hover:opacity-100"
+                      }`}
+                    >
+                      <Image
+                        src={thumbSrc}
+                        alt=""
+                        fill
+                        unoptimized={isRemoteDriveImage(thumbSrc)}
+                        onError={() =>
+                          setBrokenImages((prev) => ({ ...prev, [idx]: true }))
+                        }
+                        className="object-cover"
+                      />
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
 
-          {/* Right: Info & Purchase Column */}
+          {/* Right: Info & WhatsApp Inquiry Column */}
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-2">
-              <div className="flex items-center space-x-2 text-xs font-semibold text-forest-green uppercase tracking-wider">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-forest-green uppercase tracking-wider">
                 <span>{product.categoryName}</span>
                 <span>•</span>
-                <span>Origin: {product.origin}</span>
+                <span>Crystal Type: {product.crystalType}</span>
+                {product.availability && (
+                  <>
+                    <span>•</span>
+                    <span className="bg-forest-green/10 px-2.5 py-0.5 rounded-full text-[10px]">
+                      {product.availability}
+                    </span>
+                  </>
+                )}
               </div>
 
               <h1 className="font-heading text-3xl sm:text-4xl font-bold text-deep-charcoal leading-tight">
                 {product.name}
               </h1>
-
-              {/* Rating */}
-              <div className="flex items-center space-x-2 text-sm pt-1">
-                <div className="flex text-amber-400">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={15} className={i < Math.floor(product.rating) ? "fill-amber-400" : "text-light-gray"} />
-                  ))}
-                </div>
-                <span className="font-bold text-deep-charcoal">{product.rating}</span>
-                <span className="text-medium-gray text-xs">({product.reviewCount} verified reviews)</span>
-                <span className="text-forest-green font-medium text-xs">• In Stock ({product.stockCount} left)</span>
-              </div>
             </div>
 
-            {/* Price Row */}
-            <div className="flex items-baseline space-x-4 py-2 border-y border-light-gray/30">
-              <span className="font-heading text-3xl font-bold text-forest-green">
-                ₹{product.price}
-              </span>
-              {product.originalPrice && (
-                <span className="text-base text-medium-gray line-through">
-                  ₹{product.originalPrice}
-                </span>
-              )}
-              {product.discountPercentage && (
-                <span className="bg-red-50 text-red-600 text-xs font-bold px-2.5 py-1 rounded-full">
-                  Save {product.discountPercentage}% OFF
-                </span>
+            {/* Description */}
+            <div className="py-4 border-y border-light-gray/30 space-y-3">
+              <p className="text-xs sm:text-sm text-deep-charcoal/85 leading-relaxed font-medium">
+                {product.shortDesc}
+              </p>
+              {product.description && product.description !== product.shortDesc && (
+                <p className="text-xs sm:text-sm text-medium-gray leading-relaxed">
+                  {product.description}
+                </p>
               )}
             </div>
 
-            {/* Short Desc */}
-            <p className="text-xs sm:text-sm text-medium-gray leading-relaxed">
-              {product.description}
-            </p>
-
-            {/* Chakra & Intention Badges */}
+            {/* Crystal Type & Intention Badges */}
             <div className="space-y-2">
               <span className="text-[11px] font-semibold text-medium-gray uppercase tracking-wider block">
-                Primary Energetic Alignments
+                Crystal &amp; Intention Tags
               </span>
               <div className="flex flex-wrap gap-2">
-                {product.chakra.map((chk) => (
-                  <span key={chk} className="bg-forest-green/10 text-forest-green text-xs font-semibold px-3 py-1 rounded-full">
-                    {chk} Chakra
-                  </span>
-                ))}
+                <span className="bg-forest-green/10 text-forest-green text-xs font-semibold px-3 py-1 rounded-full">
+                  {product.crystalType}
+                </span>
                 {product.intention.map((intn) => (
                   <span key={intn} className="bg-warm-gold/20 text-deep-charcoal text-xs font-semibold px-3 py-1 rounded-full">
                     {intn}
                   </span>
                 ))}
-                {product.zodiac.map((zod) => (
-                  <span key={zod} className="bg-off-white border border-light-gray/60 text-medium-gray text-xs font-medium px-3 py-1 rounded-full">
-                    {zod}
-                  </span>
-                ))}
               </div>
             </div>
 
-            {/* Optional Bead Size Selector */}
+            {/* Optional Bead Size Preference */}
             {product.beadSize && (
               <div className="space-y-2">
                 <span className="text-[11px] font-semibold text-medium-gray uppercase tracking-wider block">
-                  Bead Diameter Size
+                  Preferred Bead Diameter (Optional)
                 </span>
                 <div className="flex space-x-3">
                   {["6mm", "8mm", "10mm"].map((size) => (
@@ -241,95 +280,43 @@ export default function ProductDetailPage({ params }: PageProps) {
             {/* Custom Name / Intention Input Note */}
             <div className="space-y-1.5 bg-white p-4 rounded-2xl border border-light-gray/40">
               <label className="text-xs font-semibold text-deep-charcoal flex items-center justify-between">
-                <span>Personalize Energy Attunement (Optional)</span>
-                <span className="text-[10px] text-forest-green font-medium">Free Reiki Coding</span>
+                <span>Your Question or Intention Note (Optional)</span>
+                <span className="text-[10px] text-forest-green font-medium">Included in WhatsApp message</span>
               </label>
               <input
                 type="text"
-                placeholder="Enter recipient full name / specific intention..."
+                placeholder="e.g. For stress relief, career clarity, or custom Reiki attunement..."
                 value={customIntentNote}
                 onChange={(e) => setCustomIntentNote(e.target.value)}
                 className="w-full text-xs p-2.5 rounded-xl border border-light-gray/60 focus:outline-none focus:border-forest-green bg-off-white"
               />
             </div>
 
-            {/* Quantity and Actions */}
+            {/* Primary WhatsApp CTA */}
             <div className="space-y-3 pt-2">
-              <div className="flex items-center space-x-4">
-                {/* Quantity */}
-                <div className="flex items-center border border-light-gray/60 rounded-full px-3.5 py-2.5 space-x-3 bg-white shadow-premium-soft">
-                  <button
-                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="text-medium-gray hover:text-deep-charcoal font-bold text-sm"
-                  >
-                    −
-                  </button>
-                  <span className="text-xs font-semibold w-5 text-center">{quantity}</span>
-                  <button
-                    onClick={() => setQuantity(quantity + 1)}
-                    className="text-medium-gray hover:text-deep-charcoal font-bold text-sm"
-                  >
-                    +
-                  </button>
-                </div>
-
-                {/* Add to Bag Button */}
-                <button
-                  onClick={handleAddToCart}
-                  className="flex-1 py-3.5 px-6 rounded-full bg-forest-green text-cream-white font-semibold text-xs tracking-wider uppercase hover:bg-forest-green/95 shadow-premium-soft flex items-center justify-center space-x-2 transition-all cursor-pointer"
-                >
-                  {added ? (
-                    <>
-                      <Check size={16} className="text-warm-gold" />
-                      <span>Added to Bag!</span>
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingBag size={16} />
-                      <span>Add to Bag • ₹{product.price * quantity}</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              {/* Buy Now / Direct Order */}
-              <button
-                onClick={handleBuyNow}
-                className="w-full py-3.5 px-6 rounded-full bg-warm-gold text-deep-charcoal font-bold text-xs tracking-wider uppercase hover:bg-warm-gold/90 shadow-premium-soft flex items-center justify-center space-x-2 transition-all cursor-pointer"
-              >
-                <span>Instant Checkout / Order on WhatsApp</span>
-                <ArrowRight size={14} />
-              </button>
-
-              {/* Ask on WhatsApp Inquiry */}
               <a
-                href={`https://wa.me/919316356317?text=${encodeURIComponent(`Hello Dr. Niyati, I am interested in ${product.name} (₹${product.price}). Could you please guide me on its personalized attunement?`)}`}
+                href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 px-6 rounded-full bg-white border border-[#25D366]/40 hover:bg-[#25D366]/10 text-forest-green font-semibold text-xs tracking-wider uppercase shadow-premium-soft flex items-center justify-center space-x-2 transition-all cursor-pointer"
+                className="w-full py-4 px-6 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs md:text-sm tracking-wider uppercase shadow-premium-soft hover:shadow-premium-medium flex items-center justify-center space-x-2.5 transition-all hover:-translate-y-0.5 cursor-pointer"
               >
-                <MessageSquare size={15} className="text-[#25D366]" />
-                <span>Ask Dr. Niyati on WhatsApp</span>
+                <MessageSquare size={17} />
+                <span>Know More on WhatsApp</span>
               </a>
+              <p className="text-[11px] text-center text-medium-gray">
+                Connect directly with Dr. Niyati Rana (+91 93163 56317) for personalized crystal guidance &amp; details.
+              </p>
             </div>
 
             {/* Trust Assurances */}
             <div className="grid grid-cols-2 gap-3 pt-4 border-t border-light-gray/30 text-xs text-medium-gray">
               <div className="flex items-center space-x-2">
-                <ShieldCheck size={16} className="text-forest-green" />
+                <ShieldCheck size={16} className="text-forest-green shrink-0" />
                 <span>100% Authentic Natural Gemstone</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Truck size={16} className="text-forest-green" />
-                <span>Free Shipping on Orders &gt; ₹999</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Sparkles size={16} className="text-forest-green" />
-                <span>Reiki Cleansed & Programmed</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RotateCcw size={16} className="text-forest-green" />
-                <span>Damaged Transit Guarantee</span>
+                <Sparkles size={16} className="text-forest-green shrink-0" />
+                <span>Reiki Cleansed &amp; Programmed</span>
               </div>
             </div>
           </div>
@@ -342,10 +329,9 @@ export default function ProductDetailPage({ params }: PageProps) {
           {/* Tab Navigation */}
           <div className="flex border-b border-light-gray/30 space-x-8 overflow-x-auto pb-2">
             {[
-              { id: "benefits", label: "Healing & Energetic Benefits" },
-              { id: "specs", label: "Specifications & Origin" },
+              { id: "benefits", label: "Healing & Energetic Highlights" },
+              { id: "specs", label: "Specifications & Details" },
               { id: "care", label: "Cleansing & Charging Guide" },
-              { id: "reviews", label: `Customer Reviews (${product.reviews?.length || 0})` },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -380,7 +366,6 @@ export default function ProductDetailPage({ params }: PageProps) {
                   ))}
                 </div>
 
-                {/* Affirmation Card */}
                 {product.affirmation && (
                   <div className="bg-gradient-to-r from-sage-green/20 via-cream-white to-warm-gold/15 p-6 rounded-2xl border border-warm-gold/30 space-y-2">
                     <span className="text-[10px] font-bold text-forest-green uppercase tracking-widest block">
@@ -397,28 +382,28 @@ export default function ProductDetailPage({ params }: PageProps) {
             {activeTab === "specs" && (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div className="bg-off-white p-4 rounded-xl space-y-1 border border-light-gray/30">
-                  <span className="text-[11px] text-medium-gray">Mineral Origin</span>
+                  <span className="text-[11px] text-medium-gray">Crystal Type</span>
+                  <p className="font-semibold text-deep-charcoal">{product.crystalType}</p>
+                </div>
+                <div className="bg-off-white p-4 rounded-xl space-y-1 border border-light-gray/30">
+                  <span className="text-[11px] text-medium-gray">Category</span>
+                  <p className="font-semibold text-deep-charcoal">{product.categoryName}</p>
+                </div>
+                <div className="bg-off-white p-4 rounded-xl space-y-1 border border-light-gray/30">
+                  <span className="text-[11px] text-medium-gray">Availability</span>
+                  <p className="font-semibold text-deep-charcoal">{product.availability}</p>
+                </div>
+                <div className="bg-off-white p-4 rounded-xl space-y-1 border border-light-gray/30">
+                  <span className="text-[11px] text-medium-gray">Origin</span>
                   <p className="font-semibold text-deep-charcoal">{product.origin}</p>
                 </div>
                 <div className="bg-off-white p-4 rounded-xl space-y-1 border border-light-gray/30">
-                  <span className="text-[11px] text-medium-gray">Approximate Weight</span>
-                  <p className="font-semibold text-deep-charcoal">{product.weight || "Standard"}</p>
-                </div>
-                <div className="bg-off-white p-4 rounded-xl space-y-1 border border-light-gray/30">
-                  <span className="text-[11px] text-medium-gray">Dimensions</span>
-                  <p className="font-semibold text-deep-charcoal">{product.dimensions || "N/A"}</p>
-                </div>
-                <div className="bg-off-white p-4 rounded-xl space-y-1 border border-light-gray/30">
-                  <span className="text-[11px] text-medium-gray">Zodiac Affinity</span>
-                  <p className="font-semibold text-deep-charcoal">{product.zodiac.join(", ")}</p>
-                </div>
-                <div className="bg-off-white p-4 rounded-xl space-y-1 border border-light-gray/30">
-                  <span className="text-[11px] text-medium-gray">Grade & Quality</span>
+                  <span className="text-[11px] text-medium-gray">Grade &amp; Quality</span>
                   <p className="font-semibold text-deep-charcoal">Grade-A Certified Natural Mineral</p>
                 </div>
                 <div className="bg-off-white p-4 rounded-xl space-y-1 border border-light-gray/30">
                   <span className="text-[11px] text-medium-gray">Energization</span>
-                  <p className="font-semibold text-deep-charcoal">Usui Reiki & Full-Moon Charged</p>
+                  <p className="font-semibold text-deep-charcoal">Usui Reiki &amp; Full-Moon Charged</p>
                 </div>
               </div>
             )}
@@ -435,7 +420,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                   </div>
                   <div className="p-4 rounded-2xl bg-off-white border border-light-gray/30 space-y-1.5">
                     <span className="font-bold text-forest-green block">2. Selenite Slab</span>
-                    <p className="text-xs text-medium-gray">Rest your bracelet on a Selenite plate overnight to dissolve daily workplace static.</p>
+                    <p className="text-xs text-medium-gray">Rest your crystal on a Selenite plate overnight to dissolve daily workplace static.</p>
                   </div>
                   <div className="p-4 rounded-2xl bg-off-white border border-light-gray/30 space-y-1.5">
                     <span className="font-bold text-forest-green block">3. Keep Dry from Chemicals</span>
@@ -444,59 +429,25 @@ export default function ProductDetailPage({ params }: PageProps) {
                 </div>
               </div>
             )}
-
-            {activeTab === "reviews" && (
-              <div className="space-y-6">
-                {product.reviews && product.reviews.length > 0 ? (
-                  <div className="space-y-4">
-                    {product.reviews.map((rev) => (
-                      <div key={rev.id} className="p-5 rounded-2xl bg-off-white border border-light-gray/30 space-y-2">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center space-x-2">
-                            <span className="font-bold text-deep-charcoal">{rev.author}</span>
-                            {rev.verified && (
-                              <span className="text-[10px] bg-forest-green/10 text-forest-green font-semibold px-2 py-0.5 rounded-full flex items-center space-x-1">
-                                <UserCheck size={10} />
-                                <span>Verified Buyer</span>
-                              </span>
-                            )}
-                          </div>
-                          <span className="text-[11px] text-medium-gray">{rev.date}</span>
-                        </div>
-                        <div className="flex text-amber-400">
-                          {Array.from({ length: rev.rating }).map((_, i) => (
-                            <Star key={i} size={12} className="fill-amber-400" />
-                          ))}
-                        </div>
-                        <h4 className="font-heading text-xs font-bold text-deep-charcoal">{rev.title}</h4>
-                        <p className="text-xs text-medium-gray">{rev.comment}</p>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-xs text-medium-gray">Be the first to review this activated crystal item!</p>
-                )}
-              </div>
-            )}
           </div>
         </div>
       </section>
 
-      {/* RELATED PRODUCTS */}
+      {/* RELATED CRYSTALS */}
       {relatedProducts.length > 0 && (
         <section className="max-w-7xl mx-auto px-6 lg:px-8 space-y-6">
           <div className="space-y-1">
             <span className="text-[10px] font-bold text-forest-green uppercase tracking-widest block">
-              Complementary Frequencies
+              Explore More
             </span>
             <h2 className="font-heading text-2xl md:text-3xl font-bold text-deep-charcoal">
-              Related Holistic Crystals
+              Other Crystals in Our Collection
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {relatedProducts.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.id} product={p} viewMode="card" />
             ))}
           </div>
         </section>
