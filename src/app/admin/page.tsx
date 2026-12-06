@@ -155,7 +155,7 @@ export default function AdminDashboardPage() {
   return (
     <div className="min-h-screen bg-off-white text-deep-charcoal pb-24 text-left">
       {/* Top Admin Header */}
-      <header className="bg-forest-green text-cream-white px-6 lg:px-8 pt-32 pb-10 shadow-md">
+      <header className="bg-forest-deep text-ivory px-6 lg:px-8 pt-32 pb-10 border-b border-warm-gold/25 shadow-md">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-warm-gold border border-white/20">

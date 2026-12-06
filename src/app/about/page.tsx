@@ -205,25 +205,25 @@ export default function AboutPage() {
         subtitle="Meet the practitioner combining classical medical principles with subtle energetic frequencies." 
       />
       
-      {/* 1. HERO SECTION (copied from about-2) */}
-      <section className="relative min-h-[85vh] flex items-center bg-gradient-to-tr from-cream-white via-cream-white to-sage-green/20 pt-8 pb-16">
+      {/* 1. HERO SECTION */}
+      <section className="relative min-h-[75vh] flex items-center bg-gradient-to-tr from-ivory via-ivory to-champagne/35 pt-10 pb-16">
         <div className="absolute top-1/4 left-1/10 w-96 h-96 rounded-full bg-forest-green/5 blur-3xl -z-10" />
-        <div className="absolute bottom-1/4 right-1/10 w-[30rem] h-[30rem] rounded-full bg-warm-gold/5 blur-3xl -z-10" />
+        <div className="absolute bottom-1/4 right-1/10 w-[30rem] h-[30rem] rounded-full bg-warm-gold/8 blur-3xl -z-10" />
         
         <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left: Text Content */}
           <div className="lg:col-span-7 space-y-6 text-left">
             <ScrollReveal direction="down">
-              <div className="inline-flex items-center space-x-2 bg-forest-green/5 border border-forest-green/10 px-4 py-1.5 rounded-full text-xs font-semibold text-forest-green tracking-wide">
+              <div className="inline-flex items-center space-x-2 bg-champagne/40 border border-warm-gold/30 px-4 py-1.5 rounded-full text-xs font-semibold text-gold-text tracking-wide">
                 <Sparkles size={12} className="text-warm-gold animate-pulse" />
                 <span>Meet the Practitioner</span>
               </div>
             </ScrollReveal>
 
             <ScrollReveal direction="up" delay={0.1} className="space-y-4">
-              <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-deep-charcoal leading-tight">
+              <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-forest-deep leading-tight">
                 Dr. Niyati Rana
-              </h1>
+              </h2>
               <p className="font-accent text-lg md:text-xl lg:text-2xl text-forest-green italic tracking-wide font-medium">
                 Homeopathic Consultant | Reiki & Lama Fera Healer | Tarot Guidance Practitioner
               </p>

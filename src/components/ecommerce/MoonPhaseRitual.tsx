@@ -5,7 +5,7 @@ import { Moon, Sparkles, Sun, Droplets, Wind, ShieldCheck } from "lucide-react";
 
 export default function MoonPhaseRitual() {
   return (
-    <div className="bg-gradient-to-br from-[#122820] to-forest-green text-cream-white rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden space-y-8">
+    <div className="bg-gradient-to-br from-forest-deep to-forest-green border border-warm-gold/25 text-ivory rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden space-y-8">
       {/* Background glow */}
       <div className="absolute top-0 right-0 w-80 h-80 bg-warm-gold/10 rounded-full blur-3xl pointer-events-none" />
 

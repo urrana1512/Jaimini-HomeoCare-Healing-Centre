@@ -242,30 +242,34 @@ export default function HomePage() {
       </section>
 
       {/* 3. SERVICES SHOWCASE */}
-      <section className="below-fold-section bg-off-white py-20 border-y border-light-gray/20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center space-y-16">
-          <ScrollReveal direction="up" className="space-y-4">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-deep-charcoal">
+      <section className="below-fold-section relative bg-[#F2ECE0]/70 py-20 border-y border-warm-gold/20 overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-0 paper-grain opacity-60 pointer-events-none" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center space-y-14">
+          <ScrollReveal direction="up" className="space-y-3.5">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-text block">
+              Holistic Disciplines
+            </span>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-forest-deep">
               Core Modalities of Holistic Healing
             </h2>
-            <div className="gold-divider w-24 mx-auto" />
-            <p className="text-sm md:text-base text-medium-gray max-w-xl mx-auto">
-              Our clinic merges traditional science with natural healing frequencies. Explore our customized treatment modalities.
+            <div className="gold-divider w-20 mx-auto" />
+            <p className="text-sm md:text-base text-deep-charcoal/75 max-w-xl mx-auto leading-relaxed">
+              Our clinic integrates traditional homeopathic principles with mindful energy guidance. Explore our tailored healing pathways.
             </p>
           </ScrollReveal>
 
           {/* Services Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {servicesList.map((service, index) => {
               return (
                 <ScrollReveal
                   key={service.name}
                   direction="up"
-                  delay={index * 0.1}
-                  className="flex flex-col h-full bg-white rounded-3xl overflow-hidden border border-light-gray/40 shadow-premium-soft hover:shadow-premium-medium transition-all duration-300 hover:-translate-y-2 group"
+                  delay={index * 0.08}
+                  className="flex flex-col h-full bg-[#FDFBF6]/95 rounded-3xl overflow-hidden border border-warm-gold/25 shadow-premium-soft hover:shadow-premium-medium hover:border-forest-green/35 transition-all duration-300 hover:-translate-y-1.5 group"
                 >
                   {/* Service Card Image */}
-                  <div className="relative h-48 w-full overflow-hidden bg-sage-green/20">
+                  <div className="relative h-48 w-full overflow-hidden bg-champagne/40">
                     <Image
                       src={service.image}
                       alt={service.name}
@@ -273,8 +277,8 @@ export default function HomePage() {
                       sizes="(max-w-7xl) 100vw, 350px"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                    <span className="absolute bottom-4 left-6 font-heading text-lg font-bold text-white">
+                    <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/70 via-forest-deep/15 to-transparent" />
+                    <span className="absolute bottom-4 left-6 font-heading text-lg font-bold text-ivory">
                       {service.name}
                     </span>
                   </div>
@@ -288,7 +292,7 @@ export default function HomePage() {
                       
                       <ul className="space-y-2">
                         {service.benefits.map((benefit, i) => (
-                          <li key={i} className="flex items-center space-x-2 text-xs text-deep-charcoal">
+                          <li key={i} className="flex items-center space-x-2 text-xs text-deep-charcoal/90">
                             <Check size={12} className="text-forest-green shrink-0" />
                             <span>{benefit}</span>
                           </li>
@@ -298,7 +302,7 @@ export default function HomePage() {
 
                     <Link
                       href={service.href}
-                      className="inline-flex items-center space-x-1.5 text-xs font-bold text-forest-green hover:text-warm-gold tracking-wide transition-colors group-hover:translate-x-1 duration-200"
+                      className="inline-flex items-center space-x-1.5 text-xs font-semibold tracking-wide text-forest-green hover:text-gold-text transition-colors group-hover:translate-x-1 duration-200"
                     >
                       <span>Explore Therapy</span>
                       <ArrowRight size={14} />
@@ -313,30 +317,33 @@ export default function HomePage() {
 
       {/* 4. CONDITIONS TREATED SECTION */}
       <section className="below-fold-section max-w-7xl mx-auto px-6 lg:px-8 py-10 text-center space-y-12">
-        <ScrollReveal direction="up" className="space-y-4">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-deep-charcoal">
-            Areas of Expertise & Conditions Treated
+        <ScrollReveal direction="up" className="space-y-3.5">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-text block">
+            Areas of Care
+          </span>
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-forest-deep">
+            Areas of Expertise &amp; Focus
           </h2>
-          <div className="gold-divider w-24 mx-auto" />
-          <p className="text-sm md:text-base text-medium-gray max-w-xl mx-auto">
-            Experienced care tailored to resolve long-standing chronic conditions and support system balance.
+          <div className="gold-divider w-20 mx-auto" />
+          <p className="text-sm md:text-base text-deep-charcoal/75 max-w-xl mx-auto leading-relaxed">
+            Individualized, gentle guidance tailored to chronic sensitivities and long-term constitutional balance.
           </p>
         </ScrollReveal>
 
         {/* Conditions Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-left">
           {conditionsList.map((cond, index) => (
             <ScrollReveal
               key={cond.name}
               direction="up"
               delay={(index % 4) * 0.05}
-              className="bg-white hover:bg-sage-green/10 border border-light-gray/40 rounded-2xl p-5 shadow-premium-soft transition-all duration-300 hover:scale-102 hover:shadow-premium-glow-green"
+              className="bg-[#FDFBF6]/95 hover:bg-champagne/25 border border-warm-gold/20 hover:border-forest-green/30 rounded-2xl p-5 shadow-premium-soft transition-all duration-300 hover:-translate-y-0.5"
             >
               <div className="flex items-start space-x-3">
-                <CheckCircle2 size={16} className="text-forest-green mt-1 shrink-0" />
+                <CheckCircle2 size={16} className="text-forest-green mt-0.5 shrink-0" />
                 <div className="space-y-1">
-                  <h3 className="text-xs font-bold text-deep-charcoal">{cond.name}</h3>
-                  <p className="text-[10px] text-medium-gray leading-relaxed">{cond.desc}</p>
+                  <h3 className="text-xs font-bold text-forest-deep">{cond.name}</h3>
+                  <p className="text-[11px] text-medium-gray leading-relaxed">{cond.desc}</p>
                 </div>
               </div>
             </ScrollReveal>
@@ -345,13 +352,14 @@ export default function HomePage() {
       </section>
 
       {/* 5. STORY AND PHILOSOPHY */}
-      <section className="below-fold-section bg-gradient-to-br from-cream-white to-sage-green/10 py-20 border-y border-light-gray/20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      <section className="below-fold-section relative bg-gradient-to-br from-ivory via-[#F5EFE2] to-champagne/45 py-20 border-y border-warm-gold/20 overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-0 paper-grain opacity-50 pointer-events-none" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
           <div className="lg:col-span-6 relative">
-            <ScrollReveal direction="right" className="relative w-full max-w-[480px] mx-auto aspect-[4/3] rounded-3xl overflow-hidden shadow-premium-medium border border-white">
+            <ScrollReveal direction="right" className="relative w-full max-w-[480px] mx-auto aspect-[4/3] rounded-3xl overflow-hidden shadow-premium-medium border border-warm-gold/30 bg-ivory">
               <Image
                 src="/images/services/homeography_remedy.png"
-                alt="Clinic ambiance"
+                alt="Clinic apothecary ambiance"
                 fill
                 sizes="(max-w-7xl) 100vw, 480px"
                 className="object-cover"
@@ -359,38 +367,40 @@ export default function HomePage() {
             </ScrollReveal>
           </div>
           <div className="lg:col-span-6 space-y-6 text-left">
-            <ScrollReveal direction="left" className="space-y-2">
-              <span className="text-xs font-accent tracking-widest text-forest-green uppercase block">Our Core Philosophy</span>
-              <h2 className="font-heading text-3xl md:text-4xl font-bold text-deep-charcoal">
-                Dr. Niyati Rana: Beyond Treating Illness
+            <ScrollReveal direction="left" className="space-y-2.5">
+              <span className="text-[11px] font-semibold tracking-[0.22em] text-gold-text uppercase block">
+                Our Core Philosophy
+              </span>
+              <h2 className="font-heading text-3xl md:text-4xl font-bold text-forest-deep leading-tight">
+                Dr. Niyati Rana: Holistic Personalised Care
               </h2>
             </ScrollReveal>
             
             <ScrollReveal direction="left" delay={0.1}>
               <p className="text-xs md:text-sm text-medium-gray leading-relaxed">
-                True healing transcends the temporary alleviation of symptom layers. It calls for a thorough understanding of the person – their emotional core, lifestyle dynamics, inherited configurations, and subtle energetic fields. 
+                Thoughtful wellbeing goes deeper than temporary symptom management. It honors the whole person — emotional equilibrium, daily rhythm, constitutional individuality, and calm energetic balance.
               </p>
             </ScrollReveal>
 
-            <ScrollReveal direction="left" delay={0.2} className="border-l-4 border-warm-gold pl-6 py-2 italic font-accent text-lg md:text-xl text-forest-green">
-              &ldquo;Healing is not just the absence of disease, but the presence of wholeness and vitality in every aspect of life.&rdquo;
+            <ScrollReveal direction="left" delay={0.2} className="border-l-2 border-warm-gold pl-6 py-1.5 italic font-accent text-xl md:text-2xl text-forest-deep">
+              &ldquo;Wellbeing flourishes when the physical constitution, quiet mind, and daily energy move in gentle harmony.&rdquo;
             </ScrollReveal>
 
-            <ScrollReveal direction="left" delay={0.3} className="space-y-4">
+            <ScrollReveal direction="left" delay={0.3} className="space-y-3.5">
               <div className="flex items-start space-x-3">
-                <div className="w-5 h-5 rounded-full bg-forest-green/10 flex items-center justify-center text-forest-green shrink-0 mt-0.5">
+                <div className="w-5 h-5 rounded-full bg-forest-green/10 border border-warm-gold/30 flex items-center justify-center text-forest-green shrink-0 mt-0.5">
                   <Check size={12} />
                 </div>
-                <p className="text-xs text-deep-charcoal">
-                  <strong>Integrated Protocols:</strong> Merging the physical focus of Homeopathy with energetic purification.
+                <p className="text-xs text-deep-charcoal/90">
+                  <strong className="text-forest-deep">Integrated Care:</strong> Combining classical homeopathy with soothing restorative practices.
                 </p>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-5 h-5 rounded-full bg-forest-green/10 flex items-center justify-center text-forest-green shrink-0 mt-0.5">
+                <div className="w-5 h-5 rounded-full bg-forest-green/10 border border-warm-gold/30 flex items-center justify-center text-forest-green shrink-0 mt-0.5">
                   <Check size={12} />
                 </div>
-                <p className="text-xs text-deep-charcoal">
-                  <strong>Patient Autonomy:</strong> Educating and empowering you to maintain your wellness parameters at home.
+                <p className="text-xs text-deep-charcoal/90">
+                  <strong className="text-forest-deep">Patient Clarity:</strong> Calm, unhurried guidance tailored to your sustainable routine.
                 </p>
               </div>
             </ScrollReveal>
@@ -400,16 +410,18 @@ export default function HomePage() {
 
       {/* 6. TESTIMONIALS */}
       <section className="below-fold-section max-w-7xl mx-auto px-6 lg:px-8 py-10 text-center space-y-12">
-        <ScrollReveal direction="up" className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-forest-green">Healing Journeys</span>
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-deep-charcoal">
-            Words From Our Relieved Patients
+        <ScrollReveal direction="up" className="space-y-3">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-text block">
+            Patient Voices
+          </span>
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-forest-deep">
+            Words From Those We Care For
           </h2>
-          <div className="gold-divider w-24 mx-auto" />
+          <div className="gold-divider w-20 mx-auto" />
         </ScrollReveal>
 
         {/* Carousel Container */}
-        <div className="max-w-3xl mx-auto relative overflow-hidden bg-white shadow-premium-medium border border-light-gray/30 rounded-3xl p-8 md:p-12 min-h-[300px] flex flex-col justify-between">
+        <div className="max-w-3xl mx-auto relative overflow-hidden bg-[#FDFBF6]/95 shadow-premium-medium border border-warm-gold/25 rounded-3xl p-8 md:p-12 min-h-[290px] flex flex-col justify-between">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTestimonial}
@@ -421,11 +433,11 @@ export default function HomePage() {
             >
               <div className="flex space-x-1">
                 {[...Array(testimonialsList[activeTestimonial].rating)].map((_, i) => (
-                  <Star key={i} size={16} className="fill-warm-gold text-warm-gold" />
+                  <Star key={i} size={15} className="fill-warm-gold text-warm-gold" />
                 ))}
               </div>
 
-              <h3 className="font-heading text-lg md:text-xl font-bold text-forest-green italic">
+              <h3 className="font-heading text-lg md:text-xl font-bold text-forest-deep italic">
                 &ldquo;{testimonialsList[activeTestimonial].quote}&rdquo;
               </h3>
 
@@ -433,20 +445,20 @@ export default function HomePage() {
                 {testimonialsList[activeTestimonial].text}
               </p>
 
-              <div className="flex items-center justify-between border-t border-light-gray/40 pt-4 text-xs">
+              <div className="flex items-center justify-between border-t border-warm-gold/20 pt-4 text-xs">
                 <div>
-                  <span className="font-bold text-deep-charcoal block">
+                  <span className="font-bold text-forest-deep block">
                     {testimonialsList[activeTestimonial].author}
                   </span>
                   <span className="text-medium-gray">
-                    Treated for: {testimonialsList[activeTestimonial].condition}
+                    Focus: {testimonialsList[activeTestimonial].condition}
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-forest-green font-medium block">
+                  <span className="text-forest-green font-semibold block">
                     {testimonialsList[activeTestimonial].service}
                   </span>
-                  <span className="text-[10px] text-medium-gray">
+                  <span className="text-[10px] text-gold-text font-medium">
                     {testimonialsList[activeTestimonial].years}
                   </span>
                 </div>
@@ -460,8 +472,8 @@ export default function HomePage() {
               <button
                 key={idx}
                 onClick={() => setActiveTestimonial(idx)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  activeTestimonial === idx ? "bg-forest-green w-6" : "bg-light-gray"
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  activeTestimonial === idx ? "bg-forest-green w-6" : "bg-warm-gold/35 w-2"
                 }`}
                 aria-label={`Go to slide ${idx + 1}`}
               />
@@ -472,31 +484,34 @@ export default function HomePage() {
 
       {/* 7. ACCORDION FAQ SECTION */}
       <section className="below-fold-section max-w-4xl mx-auto px-6 lg:px-8 py-10 space-y-12">
-        <ScrollReveal direction="up" className="text-center space-y-4">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-deep-charcoal">
+        <ScrollReveal direction="up" className="text-center space-y-3">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-text block">
+            Good to Know
+          </span>
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-forest-deep">
             Frequently Asked Questions
           </h2>
-          <div className="gold-divider w-24 mx-auto" />
+          <div className="gold-divider w-20 mx-auto" />
         </ScrollReveal>
 
-        <div className="space-y-4">
+        <div className="space-y-3.5">
           {faqsList.map((faq, index) => {
             const isOpen = openFaq === index;
             return (
               <ScrollReveal
                 key={index}
                 direction="up"
-                delay={index * 0.05}
-                className="bg-white border border-light-gray/40 rounded-2xl overflow-hidden shadow-premium-soft"
+                delay={index * 0.04}
+                className="bg-[#FDFBF6]/95 border border-warm-gold/25 rounded-2xl overflow-hidden shadow-premium-soft"
               >
                 <button
                   onClick={() => setOpenFaq(isOpen ? null : index)}
-                  className="flex items-center justify-between w-full p-6 text-left font-medium text-xs md:text-sm text-deep-charcoal hover:text-forest-green transition-colors duration-200"
+                  className="flex items-center justify-between w-full p-5 sm:p-6 text-left font-semibold text-xs md:text-sm text-forest-deep hover:text-forest-green transition-colors duration-200 cursor-pointer"
                 >
                   <span>{faq.q}</span>
                   <ChevronDown
                     size={16}
-                    className={`text-medium-gray transition-transform duration-300 ${isOpen ? "rotate-180 text-forest-green" : ""}`}
+                    className={`text-gold-text shrink-0 ml-4 transition-transform duration-300 ${isOpen ? "rotate-180 text-forest-green" : ""}`}
                   />
                 </button>
                 <AnimatePresence>
@@ -505,10 +520,10 @@ export default function HomePage() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="border-t border-light-gray/20 overflow-hidden"
+                      transition={{ duration: 0.28, ease: "easeInOut" }}
+                      className="border-t border-warm-gold/15 overflow-hidden"
                     >
-                      <p className="p-6 text-xs text-medium-gray leading-relaxed bg-off-white/40">
+                      <p className="p-5 sm:p-6 text-xs md:text-[13px] text-medium-gray leading-relaxed bg-champagne/25">
                         {faq.a}
                       </p>
                     </motion.div>
@@ -522,18 +537,21 @@ export default function HomePage() {
 
       {/* 8. CALL TO ACTION */}
       <section className="below-fold-section max-w-7xl mx-auto px-6 lg:px-8">
-        <ScrollReveal direction="up" className="bg-forest-green rounded-[2.5rem] p-10 md:p-16 text-center text-cream-white relative overflow-hidden shadow-premium-medium border border-forest-green/20">
-          {/* Subtle background graphics */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-2xl transform translate-x-20 -translate-y-20 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-warm-gold/5 rounded-full blur-2xl transform -translate-x-20 translate-y-20 pointer-events-none" />
+        <ScrollReveal direction="up" className="bg-gradient-to-br from-forest-deep via-forest-green to-[#084A36] rounded-[2.5rem] p-10 md:p-16 text-center text-ivory relative overflow-hidden shadow-premium-medium border border-warm-gold/30">
+          {/* Subtle paper grain & warm ambient glow */}
+          <div aria-hidden="true" className="absolute inset-0 paper-grain opacity-35 pointer-events-none" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-champagne/10 rounded-full blur-3xl transform translate-x-20 -translate-y-20 pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-warm-gold/10 rounded-full blur-3xl transform -translate-x-20 translate-y-20 pointer-events-none" />
 
           <div className="max-w-2xl mx-auto space-y-6 relative z-10">
-            <span className="text-xs font-semibold tracking-widest text-sage-green uppercase block">Begin Your Healing Journey</span>
-            <h2 className="font-heading text-3xl md:text-5xl font-bold tracking-tight leading-tight">
-              Restore Wholeness & <br />Vibrant Energy
+            <span className="text-[11px] font-semibold tracking-[0.22em] text-warm-gold uppercase block">
+              Begin Your Healing Journey
+            </span>
+            <h2 className="font-heading text-3xl md:text-5xl font-bold tracking-tight leading-tight text-ivory">
+              Cultivate Balance &amp; <br />Calm Vitality
             </h2>
-            <p className="text-xs md:text-sm text-sage-green leading-relaxed">
-              Ready to break free from symptomatic dependency? Join 5,000+ patients who have stepped onto a personalized path to total health. Schedule your introductory consultation with Dr. Niyati Rana today.
+            <p className="text-xs md:text-sm text-ivory/80 leading-relaxed max-w-xl mx-auto">
+              Step onto a personalized, compassionate path to wellbeing. Connect with Dr. Niyati Rana&apos;s clinic in Ahmedabad or via private online consultation.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
@@ -541,22 +559,22 @@ export default function HomePage() {
                 href="https://wa.me/919316356317?text=Hi%20Dr.%20Niyati,%20I%20would%20like%20to%20book%20a%20consultation."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center space-x-2.5 bg-warm-gold text-deep-charcoal font-bold px-8 py-4 rounded-full shadow-premium-soft hover:shadow-premium-medium transition-all duration-300 hover:scale-102 hover:bg-yellow-500"
+                className="inline-flex items-center justify-center space-x-2.5 bg-warm-gold hover:bg-champagne text-forest-deep font-semibold px-8 py-4 rounded-full shadow-premium-soft transition-all duration-300 hover:scale-[1.02]"
               >
                 <MessageSquare size={16} />
-                <span>Book Free WhatsApp Consultation</span>
+                <span>Book a Consultation</span>
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center space-x-2 bg-transparent text-cream-white font-medium px-8 py-4 rounded-full border border-cream-white/20 hover:bg-white/10 transition-all duration-300"
+                className="inline-flex items-center justify-center space-x-2 bg-ivory/10 text-ivory font-medium px-8 py-4 rounded-full border border-ivory/25 hover:bg-ivory/15 transition-all duration-300"
               >
-                <span>Find Our Clinic</span>
+                <span>Visit Our Clinic</span>
                 <ArrowRight size={16} />
               </Link>
             </div>
             
-            <div className="pt-6 text-[10px] text-sage-green uppercase tracking-widest">
-              WhatsApp Consultation &bull; Clinic Visits &bull; Secure Email Support
+            <div className="pt-5 text-[10px] text-champagne/80 uppercase tracking-[0.2em]">
+              WhatsApp Consultation &bull; Ahmedabad Clinic &bull; Global Video Care
             </div>
           </div>
         </ScrollReveal>

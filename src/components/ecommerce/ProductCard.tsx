@@ -38,7 +38,7 @@ export default function ProductCard({ product, viewMode = "card" }: ProductCardP
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="group bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-light-gray/40 shadow-premium-soft hover:shadow-premium-medium transition-all flex flex-row items-stretch"
+        className="group bg-[#FDFBF6]/95 rounded-2xl sm:rounded-3xl overflow-hidden border border-warm-gold/25 shadow-premium-soft hover:shadow-premium-medium hover:border-forest-green/30 transition-all flex flex-row items-stretch"
       >
         {/* Left Image (Always Horizontal, even on Mobile) */}
         <Link
@@ -87,7 +87,7 @@ export default function ProductCard({ product, viewMode = "card" }: ProductCardP
               href={`/services/crystal-products/${product.slug}`}
               className="block group-hover:text-forest-green transition-colors"
             >
-              <h3 className="font-heading text-sm sm:text-lg font-bold text-deep-charcoal leading-snug line-clamp-1">
+              <h3 className="font-heading text-sm sm:text-lg font-bold text-forest-deep leading-snug line-clamp-1">
                 {product.name}
               </h3>
             </Link>
@@ -130,7 +130,7 @@ export default function ProductCard({ product, viewMode = "card" }: ProductCardP
     <motion.div
       whileHover={{ y: -5 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
-      className="group relative bg-white rounded-3xl overflow-hidden border border-light-gray/40 shadow-premium-soft hover:shadow-premium-medium flex flex-col justify-between transition-all"
+      className="group relative bg-[#FDFBF6]/95 rounded-3xl overflow-hidden border border-warm-gold/25 shadow-premium-soft hover:shadow-premium-medium hover:border-forest-green/30 flex flex-col justify-between transition-all"
     >
       {/* Medium Image Container */}
       <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-off-white">

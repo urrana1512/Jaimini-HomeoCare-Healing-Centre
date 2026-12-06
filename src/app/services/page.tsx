@@ -101,10 +101,10 @@ export default function ServicesPage() {
                 key={service.name}
                 direction="up"
                 delay={index * 0.08}
-                className="flex flex-col h-full bg-white rounded-3xl overflow-hidden border border-light-gray/40 shadow-premium-soft hover:shadow-premium-medium transition-all duration-300 hover:-translate-y-2 group"
+                className="flex flex-col h-full bg-[#FDFBF6]/95 rounded-3xl overflow-hidden border border-warm-gold/25 shadow-premium-soft hover:shadow-premium-medium hover:border-forest-green/35 transition-all duration-300 hover:-translate-y-1.5 group"
               >
                 {/* Image Background Header */}
-                <div className="relative h-44 w-full overflow-hidden bg-sage-green/20">
+                <div className="relative h-44 w-full overflow-hidden bg-champagne/40">
                   <Image
                     src={service.image}
                     alt={service.name}
@@ -112,14 +112,14 @@ export default function ServicesPage() {
                     sizes="(max-w-7xl) 100vw, 350px"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/70 via-forest-deep/15 to-transparent" />
                   
                   {/* Icon Emblem Overlay */}
                   <div className={`absolute top-4 right-4 p-2.5 rounded-full border ${service.color} backdrop-blur-md shadow-premium-soft`}>
                     <IconComponent size={18} />
                   </div>
                   
-                  <h3 className="absolute bottom-4 left-6 font-heading text-base md:text-lg font-bold text-white">
+                  <h3 className="absolute bottom-4 left-6 font-heading text-base md:text-lg font-bold text-ivory">
                     {service.name}
                   </h3>
                 </div>
@@ -159,11 +159,11 @@ export default function ServicesPage() {
 
       {/* QUICK INTAKE CALLOUT */}
       <section className="max-w-7xl mx-auto px-6 lg:px-8">
-        <ScrollReveal direction="up" className="bg-forest-green rounded-[2.5rem] p-10 md:p-14 text-cream-white relative overflow-hidden shadow-premium-medium flex flex-col lg:flex-row items-center justify-between gap-8">
+        <ScrollReveal direction="up" className="bg-gradient-to-br from-forest-deep via-forest-green to-[#084A36] border border-warm-gold/25 rounded-[2.5rem] p-10 md:p-14 text-ivory relative overflow-hidden shadow-premium-medium flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="space-y-4 text-center lg:text-left max-w-xl">
-            <h2 className="font-heading text-2xl md:text-3xl font-bold">Unsure which modality is right for you?</h2>
-            <p className="text-xs text-sage-green leading-relaxed">
-              Dr. Niyati Rana will perform an initial constitutional intake and aura check during a brief free call to direct you to the most effective healing path.
+            <h2 className="font-heading text-2xl md:text-3xl font-bold text-ivory">Unsure which modality is right for you?</h2>
+            <p className="text-xs md:text-sm text-ivory/80 leading-relaxed">
+              Dr. Niyati Rana offers an initial personal intake during a brief call to help direct you to the most suitable healing approach.
             </p>
           </div>
           <div className="flex gap-4">
@@ -171,7 +171,7 @@ export default function ServicesPage() {
               href="https://wa.me/919316356317?text=Hi%20Dr.%20Niyati,%20I%20am%20unsure%20which%20service%20is%20suitable%20for%20me.%20Can%20you%20help?"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center space-x-2 bg-warm-gold text-deep-charcoal font-bold px-7 py-3.5 rounded-full hover:bg-yellow-500 shadow-premium-soft transition-all duration-300"
+              className="inline-flex items-center space-x-2 bg-warm-gold hover:bg-champagne text-forest-deep font-semibold px-7 py-3.5 rounded-full shadow-premium-soft transition-all duration-300"
             >
               <MessageSquare size={16} />
               <span>Ask Dr. Niyati</span>

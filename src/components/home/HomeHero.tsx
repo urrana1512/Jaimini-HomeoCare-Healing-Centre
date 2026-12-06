@@ -26,7 +26,7 @@ const WHATSAPP_CONSULT_URL =
   "https://wa.me/919316356317?text=Hi%20Dr.%20Niyati,%20I%20would%20like%20to%20book%20a%20consultation.";
 
 const EASED_BOTTOM_SCRIM =
-  "linear-gradient(to bottom, rgba(250,250,248,0) 0%, rgba(250,250,248,0.04) 12%, rgba(250,250,248,0.10) 24%, rgba(250,250,248,0.18) 36%, rgba(250,250,248,0.29) 48%, rgba(250,250,248,0.42) 60%, rgba(250,250,248,0.58) 72%, rgba(250,250,248,0.74) 82%, rgba(250,250,248,0.88) 91%, #FAFAF8 100%)";
+  "linear-gradient(to bottom, rgba(248,244,234,0) 0%, rgba(248,244,234,0.04) 12%, rgba(248,244,234,0.10) 24%, rgba(248,244,234,0.18) 36%, rgba(248,244,234,0.29) 48%, rgba(248,244,234,0.42) 60%, rgba(248,244,234,0.58) 72%, rgba(248,244,234,0.74) 82%, rgba(248,244,234,0.88) 91%, #F8F4EA 100%)";
 
 export default function HomeHero({ ready = true }: HomeHeroProps) {
   const heroRef = useRef<HTMLElement>(null);
@@ -215,7 +215,7 @@ export default function HomeHero({ ready = true }: HomeHeroProps) {
           <motion.div
             aria-hidden="true"
             style={{ opacity: scrollScrimOpacity }}
-            className="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 h-[34%] max-h-[320px] z-20 bg-gradient-to-t from-[#FAFAF8] via-[#FAFAF8]/70 to-transparent"
+            className="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 h-[34%] max-h-[320px] z-20 bg-gradient-to-t from-[#F8F4EA] via-[#F8F4EA]/70 to-transparent"
           />
         )}
       </section>
