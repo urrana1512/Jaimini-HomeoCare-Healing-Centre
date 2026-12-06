@@ -201,7 +201,7 @@ export default function CrystalHeroCarousel() {
         </button>
 
         {/* Main Editorial Content Container */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-14 sm:px-20 lg:px-24 pt-12 pb-6 lg:py-20 flex-1 flex flex-col justify-center">
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-14 sm:px-20 lg:px-24 pt-28 pb-8 lg:pt-32 lg:pb-20 flex-1 flex flex-col justify-center">
           <div className="max-w-2xl">
             <AnimatePresence mode="wait">
               <motion.div

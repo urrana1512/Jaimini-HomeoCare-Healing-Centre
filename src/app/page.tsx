@@ -10,20 +10,17 @@ import {
   Activity, 
   Globe, 
   MessageSquare, 
-  Phone, 
-  ChevronRight, 
   Star, 
   Check, 
   ArrowRight,
-  Plus,
-  Minus,
   CheckCircle2,
-  Lock,
   ChevronDown
 } from "lucide-react";
 import ScrollReveal from "@/components/animations/ScrollReveal";
 import CounterAnimation from "@/components/animations/CounterAnimation";
 import IntroAnimation from "@/components/animations/IntroAnimation";
+import HomeHero from "@/components/home/HomeHero";
+import { useIntroComplete } from "@/hooks/useIntroComplete";
 
 // Services Data
 const servicesList = [
@@ -152,29 +149,7 @@ const faqsList = [
 export default function HomePage() {
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [showIntro, setShowIntro] = useState(true);
-
-  // Check if intro has already run this session
-  useEffect(() => {
-    const hasPlayed = sessionStorage.getItem("jaimini_intro_played");
-    if (hasPlayed) {
-      setShowIntro(false);
-    }
-  }, []);
-
-  // Listen for replay event (triggered by footer)
-  useEffect(() => {
-    const handleReplay = () => {
-      setShowIntro(true);
-    };
-    window.addEventListener("replay-jaimini-intro", handleReplay);
-    return () => window.removeEventListener("replay-jaimini-intro", handleReplay);
-  }, []);
-
-  const handleIntroComplete = () => {
-    sessionStorage.setItem("jaimini_intro_played", "true");
-    setShowIntro(false);
-  };
+  const { showIntro, heroReady, handleIntroComplete } = useIntroComplete();
 
   // Auto advance testimonials
   useEffect(() => {
@@ -192,138 +167,82 @@ export default function HomePage() {
         )}
       </AnimatePresence>
 
-      <div className={`space-y-20 pb-20 transition-opacity duration-700 ${showIntro ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
+      <div className={`pb-20 transition-opacity duration-700 ${showIntro ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center bg-gradient-to-tr from-cream-white via-cream-white to-sage-green/20 overflow-hidden pt-12">
-        {/* Decorative background vectors */}
-        <div className="absolute top-1/4 left-1/10 w-96 h-96 rounded-full bg-forest-green/5 blur-3xl -z-10" />
-        <div className="absolute bottom-1/4 right-1/10 w-[30rem] h-[30rem] rounded-full bg-warm-gold/5 blur-3xl -z-10" />
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Hero Left Content */}
-          <div className="lg:col-span-7 space-y-8 text-left">
-            <ScrollReveal direction="down" delay={0.1}>
-              <div className="inline-flex items-center space-x-2 bg-forest-green/5 border border-forest-green/10 px-3.5 py-1.5 rounded-full text-xs font-semibold text-forest-green tracking-wide">
-                <Sparkles size={12} className="text-warm-gold animate-pulse" />
-                <span>15+ Years of Dedicated Healing Experience</span>
-              </div>
-            </ScrollReveal>
+      <HomeHero ready={heroReady} />
 
-            <ScrollReveal direction="up" delay={0.2} className="space-y-4">
-              <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-deep-charcoal leading-[1.15]">
-                Heal Holistically with <br />
-                <span className="text-forest-green relative">
-                  Dr. Niyati Rana
-                  <span className="absolute bottom-1 left-0 w-full h-1 bg-warm-gold/40 rounded-full" />
-                </span>
-              </h1>
-              <p className="font-accent text-lg md:text-xl text-forest-green italic tracking-wide">
-                Premium Homeopathy, Reiki Healing & Holistic Wellness for Complete Mind-Body-Spirit Transformation
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal direction="up" delay={0.3}>
-              <p className="text-sm md:text-base text-medium-gray leading-relaxed max-w-xl">
-                Address the root causes of illness, not just the surface symptoms. Experience a customized healing journey integrating classical homeopathic medicine with pure energy therapies, trusted by 5000+ patients.
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal direction="up" delay={0.4} className="flex flex-col sm:flex-row gap-4">
-              <a
-                href="https://wa.me/919316356317?text=Hi%20Dr.%20Niyati,%20I%20would%20like%20to%20book%20a%20consultation."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center space-x-2.5 bg-forest-green text-cream-white font-medium px-8 py-4 rounded-full shadow-premium-soft hover:shadow-premium-medium transition-all duration-300 hover:-translate-y-0.5 border border-transparent hover:border-warm-gold hover:bg-forest-green/95"
-              >
-                <MessageSquare size={18} className="text-sage-green" />
-                <span>Schedule Free Consultation</span>
-              </a>
-              <Link
-                href="/services"
-                className="inline-flex items-center justify-center space-x-2 bg-white text-forest-green font-medium px-8 py-4 rounded-full border border-forest-green/20 hover:bg-sage-green/10 transition-all duration-300 hover:-translate-y-0.5"
-              >
-                <span>Explore Services</span>
-                <ChevronRight size={16} />
-              </Link>
-            </ScrollReveal>
-          </div>
-
-          {/* Hero Right Media */}
-          <div className="lg:col-span-5 relative flex justify-center">
-            <ScrollReveal direction="left" delay={0.3} className="relative w-full max-w-[400px]">
-              <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-tr from-forest-green/20 to-warm-gold/20 blur-xl transform rotate-6 scale-105" />
-              <div className="relative rounded-[2rem] overflow-hidden border-4 border-white shadow-premium-medium bg-off-white aspect-[4/5]">
-                <Image
-                  src="/images/doctor/dr_niyati_rana.png"
-                  alt="Dr. Niyati Rana Portrait"
-                  fill
-                  sizes="(max-w-7xl) 100vw, 500px"
-                  priority
-                  className="object-cover hover:scale-102 transition-transform duration-500"
-                />
-              </div>
-
-              {/* Float Trust Badge */}
-              <div className="absolute -bottom-6 -left-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-premium-medium border border-light-gray/40 flex items-center space-x-3.5">
-                <div className="w-10 h-10 rounded-full bg-forest-green flex items-center justify-center text-white">
-                  <Check size={20} />
+      <div className="space-y-20">
+      {/* 2. COMPACT TRUST STATS SECTION — Editorial Ivory & Forest Glass Theme */}
+      <section className="relative z-30 -mt-6 lg:-mt-10 max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 pb-2">
+        <ScrollReveal direction="fade" duration={0.7}>
+          <div className="relative overflow-hidden rounded-2xl sm:rounded-full bg-[#FAF6EC]/92 backdrop-blur-xl border border-warm-gold/25 shadow-[0_14px_36px_rgba(7,61,45,0.06),inset_0_1px_0_rgba(255,255,255,0.85)] px-4 py-4 sm:px-6 sm:py-4">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x divide-warm-gold/20">
+              {/* Stat 1 */}
+              <div className="flex items-center justify-center lg:justify-center gap-3 px-2 py-1 text-left">
+                <div className="w-9 h-9 rounded-full bg-forest-green/[0.08] border border-warm-gold/30 flex items-center justify-center text-forest-green shrink-0">
+                  <Heart size={16} strokeWidth={1.75} />
                 </div>
                 <div>
-                  <div className="font-heading text-sm font-bold text-deep-charcoal">BHMS Certified</div>
-                  <div className="text-[10px] text-medium-gray tracking-wider uppercase">Registered Homeopath</div>
+                  <div className="text-xl sm:text-2xl font-heading font-bold text-forest-deep tracking-tight leading-none">
+                    <CounterAnimation target={15} suffix="+" />
+                  </div>
+                  <div className="text-[10px] font-semibold text-gold-text uppercase tracking-[0.16em] mt-1">
+                    Experience
+                  </div>
                 </div>
               </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
 
-      {/* 2. TRUST STATS SECTION */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-10">
-        <ScrollReveal direction="fade" duration={0.8}>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 bg-white shadow-premium-soft border border-light-gray/30 rounded-3xl p-8 md:p-12 divide-y lg:divide-y-0 lg:divide-x divide-light-gray/50">
-            {/* Stat 1 */}
-            <div className="flex flex-col items-center justify-center p-4 text-center">
-              <Heart size={28} className="text-forest-green mb-3" />
-              <div className="text-3xl md:text-4xl font-heading font-bold text-forest-green mb-1">
-                <CounterAnimation target={15} suffix="+" />
+              {/* Stat 2 */}
+              <div className="flex items-center justify-center lg:justify-center gap-3 px-2 py-1 text-left">
+                <div className="w-9 h-9 rounded-full bg-forest-green/[0.08] border border-warm-gold/30 flex items-center justify-center text-gold-text shrink-0">
+                  <CheckCircle2 size={16} strokeWidth={1.75} />
+                </div>
+                <div>
+                  <div className="text-xl sm:text-2xl font-heading font-bold text-forest-deep tracking-tight leading-none">
+                    <CounterAnimation target={5000} suffix="+" />
+                  </div>
+                  <div className="text-[10px] font-semibold text-gold-text uppercase tracking-[0.16em] mt-1">
+                    Happy Customers
+                  </div>
+                </div>
               </div>
-              <div className="text-xs font-semibold text-deep-charcoal uppercase tracking-wider mb-1">Experience</div>
-              <p className="text-[11px] text-medium-gray max-w-[150px]">Expert homeopathic & energy clinical practice</p>
-            </div>
-            {/* Stat 2 */}
-            <div className="flex flex-col items-center justify-center p-4 text-center pt-8 lg:pt-4">
-              <CheckCircle2 size={28} className="text-warm-gold mb-3" />
-              <div className="text-3xl md:text-4xl font-heading font-bold text-forest-green mb-1">
-                <CounterAnimation target={5000} suffix="+" />
+
+              {/* Stat 3 */}
+              <div className="flex items-center justify-center lg:justify-center gap-3 px-2 py-1 text-left">
+                <div className="w-9 h-9 rounded-full bg-forest-green/[0.08] border border-warm-gold/30 flex items-center justify-center text-forest-green shrink-0">
+                  <Sparkles size={16} strokeWidth={1.75} />
+                </div>
+                <div>
+                  <div className="text-xl sm:text-2xl font-heading font-bold text-forest-deep tracking-tight leading-none">
+                    <CounterAnimation target={8} suffix="+" />
+                  </div>
+                  <div className="text-[10px] font-semibold text-gold-text uppercase tracking-[0.16em] mt-1">
+                    Services
+                  </div>
+                </div>
               </div>
-              <div className="text-xs font-semibold text-deep-charcoal uppercase tracking-wider mb-1">Happy Patients</div>
-              <p className="text-[11px] text-medium-gray max-w-[150px]">Recovered and returned to vibrant health</p>
-            </div>
-            {/* Stat 3 */}
-            <div className="flex flex-col items-center justify-center p-4 text-center pt-8 lg:pt-4">
-              <Sparkles size={28} className="text-forest-green mb-3" />
-              <div className="text-3xl md:text-4xl font-heading font-bold text-forest-green mb-1">
-                <CounterAnimation target={8} suffix="+" />
+
+              {/* Stat 4 */}
+              <div className="flex items-center justify-center lg:justify-center gap-3 px-2 py-1 text-left">
+                <div className="w-9 h-9 rounded-full bg-forest-green/[0.08] border border-warm-gold/30 flex items-center justify-center text-gold-text shrink-0">
+                  <Globe size={16} strokeWidth={1.75} />
+                </div>
+                <div>
+                  <div className="text-xl sm:text-2xl font-heading font-bold text-forest-deep tracking-tight leading-none">
+                    <span>Global</span>
+                  </div>
+                  <div className="text-[10px] font-semibold text-gold-text uppercase tracking-[0.16em] mt-1">
+                    Online Consultation
+                  </div>
+                </div>
               </div>
-              <div className="text-xs font-semibold text-deep-charcoal uppercase tracking-wider mb-1">Modalities</div>
-              <p className="text-[11px] text-medium-gray max-w-[150px]">Complementary holistic healing arts</p>
-            </div>
-            {/* Stat 4 */}
-            <div className="flex flex-col items-center justify-center p-4 text-center pt-8 lg:pt-4">
-              <Globe size={28} className="text-warm-gold mb-3" />
-              <div className="text-3xl md:text-4xl font-heading font-bold text-forest-green mb-1">
-                <span className="font-heading">Online</span>
-              </div>
-              <div className="text-xs font-semibold text-deep-charcoal uppercase tracking-wider mb-1">Global Access</div>
-              <p className="text-[11px] text-medium-gray max-w-[150px]">Consultations in clinics & secure remote calls</p>
             </div>
           </div>
         </ScrollReveal>
       </section>
 
       {/* 3. SERVICES SHOWCASE */}
-      <section className="bg-off-white py-20 border-y border-light-gray/20">
+      <section className="below-fold-section bg-off-white py-20 border-y border-light-gray/20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center space-y-16">
           <ScrollReveal direction="up" className="space-y-4">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-deep-charcoal">
@@ -338,7 +257,6 @@ export default function HomePage() {
           {/* Services Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {servicesList.map((service, index) => {
-              const IconComp = service.icon;
               return (
                 <ScrollReveal
                   key={service.name}
@@ -394,7 +312,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. CONDITIONS TREATED SECTION */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-10 text-center space-y-12">
+      <section className="below-fold-section max-w-7xl mx-auto px-6 lg:px-8 py-10 text-center space-y-12">
         <ScrollReveal direction="up" className="space-y-4">
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-deep-charcoal">
             Areas of Expertise & Conditions Treated
@@ -427,7 +345,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. STORY AND PHILOSOPHY */}
-      <section className="bg-gradient-to-br from-cream-white to-sage-green/10 py-20 border-y border-light-gray/20">
+      <section className="below-fold-section bg-gradient-to-br from-cream-white to-sage-green/10 py-20 border-y border-light-gray/20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           <div className="lg:col-span-6 relative">
             <ScrollReveal direction="right" className="relative w-full max-w-[480px] mx-auto aspect-[4/3] rounded-3xl overflow-hidden shadow-premium-medium border border-white">
@@ -481,7 +399,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. TESTIMONIALS */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8 py-10 text-center space-y-12">
+      <section className="below-fold-section max-w-7xl mx-auto px-6 lg:px-8 py-10 text-center space-y-12">
         <ScrollReveal direction="up" className="space-y-2">
           <span className="text-xs font-semibold uppercase tracking-wider text-forest-green">Healing Journeys</span>
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-deep-charcoal">
@@ -553,7 +471,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. ACCORDION FAQ SECTION */}
-      <section className="max-w-4xl mx-auto px-6 lg:px-8 py-10 space-y-12">
+      <section className="below-fold-section max-w-4xl mx-auto px-6 lg:px-8 py-10 space-y-12">
         <ScrollReveal direction="up" className="text-center space-y-4">
           <h2 className="font-heading text-3xl md:text-4xl font-bold text-deep-charcoal">
             Frequently Asked Questions
@@ -603,7 +521,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. CALL TO ACTION */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section className="below-fold-section max-w-7xl mx-auto px-6 lg:px-8">
         <ScrollReveal direction="up" className="bg-forest-green rounded-[2.5rem] p-10 md:p-16 text-center text-cream-white relative overflow-hidden shadow-premium-medium border border-forest-green/20">
           {/* Subtle background graphics */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-2xl transform translate-x-20 -translate-y-20 pointer-events-none" />
@@ -643,6 +561,7 @@ export default function HomePage() {
           </div>
         </ScrollReveal>
       </section>
+      </div>
     </div>
     </>
   );

@@ -64,7 +64,8 @@ export default function ProductDetailPage({ params }: PageProps) {
 
   if (isLoading) {
     return (
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 space-y-8 min-h-screen">
+      <div className="bg-cream-white min-h-screen">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-28 pb-16 space-y-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 animate-pulse">
           <div className="lg:col-span-6 aspect-square rounded-3xl bg-light-gray/30" />
           <div className="lg:col-span-6 space-y-4 pt-4">
@@ -74,13 +75,14 @@ export default function ProductDetailPage({ params }: PageProps) {
             <div className="h-12 w-full bg-light-gray/40 rounded-full" />
           </div>
         </div>
+        </div>
       </div>
     );
   }
 
   if (!product) {
     return (
-      <div className="max-w-3xl mx-auto px-6 py-24 text-center space-y-5 min-h-[70vh] flex flex-col items-center justify-center">
+      <div className="max-w-3xl mx-auto px-6 pt-32 pb-24 text-center space-y-5 min-h-[70vh] flex flex-col items-center justify-center">
         <Sparkles size={36} className="text-forest-green opacity-60" />
         <h1 className="font-heading text-2xl md:text-3xl font-bold text-deep-charcoal">
           Crystal Item Not Found
@@ -124,7 +126,7 @@ export default function ProductDetailPage({ params }: PageProps) {
   return (
     <div className="pb-24 space-y-16 text-left bg-cream-white min-h-screen">
       {/* Breadcrumb Navigation */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-28 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center space-x-2 text-xs text-medium-gray">
           <Link href="/" className="hover:text-forest-green">Home</Link>
           <ChevronRight size={12} />

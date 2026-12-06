@@ -24,7 +24,7 @@ export default function PageHeader({ title, subtitle, breadcrumbs }: PageHeaderP
   ];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-tr from-[#03231a] via-forest-green to-[#0d3f32] text-cream-white py-16 md:py-24 border-b border-light-gray/10 shadow-premium-soft flex flex-col items-center justify-center text-center">
+    <section className="relative overflow-hidden bg-gradient-to-tr from-[#03231a] via-forest-green to-[#0d3f32] text-cream-white pt-28 pb-14 md:pt-32 md:pb-20 border-b border-light-gray/10 shadow-premium-soft flex flex-col items-center justify-center text-center">
       {/* Premium glowing bio-field overlays */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.18),transparent_60%)] pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(196,214,198,0.15),transparent_50%)] pointer-events-none" />
