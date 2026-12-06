@@ -52,7 +52,7 @@ export default function HomeHero({ ready = true }: HomeHeroProps) {
       <section
         ref={heroRef}
         aria-label="Jaimini Homeocare & Healing Centre Hero"
-        className="relative pt-[98px] sm:pt-[108px] w-full min-h-[100svh] lg:max-h-[940px] [@media(max-height:520px)_and_(orientation:landscape)]:min-h-0 overflow-hidden bg-ivory flex flex-col justify-between"
+        className="relative pt-[112px] sm:pt-[124px] w-full min-h-[100svh] lg:min-h-[96vh] lg:max-h-[1060px] [@media(max-height:520px)_and_(orientation:landscape)]:min-h-0 overflow-hidden bg-ivory flex flex-col justify-between"
       >
         {/* Clinic Interior Architectural Backdrop + Readability Veil */}
         <HeroBackdrop

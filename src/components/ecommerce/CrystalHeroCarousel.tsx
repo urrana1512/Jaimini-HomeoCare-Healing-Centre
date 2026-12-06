@@ -145,7 +145,7 @@ export default function CrystalHeroCarousel() {
       className="relative w-full overflow-hidden bg-[#061c15] text-cream-white border-b border-warm-gold/20 shadow-2xl"
     >
       {/* Stacked Cross-Fading Background Images */}
-      <div className="relative min-h-[560px] sm:min-h-[600px] lg:min-h-[650px] w-full flex flex-col justify-between">
+      <div className="relative min-h-[640px] sm:min-h-[700px] lg:min-h-[760px] w-full flex flex-col justify-between">
         <div className="absolute inset-0 z-0 pointer-events-none select-none">
           {HERO_SLIDES.map((slide, idx) => {
             const isActive = idx === activeIndex;
@@ -201,7 +201,7 @@ export default function CrystalHeroCarousel() {
         </button>
 
         {/* Main Editorial Content Container */}
-        <div className="relative z-10 max-w-7xl w-full mx-auto px-14 sm:px-20 lg:px-24 pt-28 pb-8 lg:pt-32 lg:pb-20 flex-1 flex flex-col justify-center">
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-14 sm:px-20 lg:px-24 pt-32 pb-12 lg:pt-36 lg:pb-24 flex-1 flex flex-col justify-center">
           <div className="max-w-2xl">
             <AnimatePresence mode="wait">
               <motion.div
