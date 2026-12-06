@@ -367,7 +367,7 @@ export default function BlogPage() {
           {/* STATS PANEL */}
           <ScrollReveal direction="up" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white border border-light-gray/45 rounded-3xl p-6 shadow-premium-soft flex flex-col items-center justify-center text-center">
-              <CounterAnimation target={15} suffix="+" className="text-3xl font-bold text-forest-green font-heading" />
+              <CounterAnimation target={2} suffix="+" className="text-3xl font-bold text-forest-green font-heading" />
               <span className="text-[10px] font-bold uppercase tracking-wider text-medium-gray mt-2">Years of Holistic Care</span>
             </div>
             <div className="bg-white border border-light-gray/45 rounded-3xl p-6 shadow-premium-soft flex flex-col items-center justify-center text-center">
@@ -955,7 +955,7 @@ export default function BlogPage() {
                   <div className="space-y-1">
                     <h4 className="font-bold text-deep-charcoal">Written by {blogPosts[selectedPostIndex].author}</h4>
                     <p className="text-[10px] text-medium-gray leading-relaxed">
-                      Dr. Niyati Rana is a BHMS Homeopath, Reiki Master, and Tibetan Lama Fera energy healer with over 15 years of combined clinical and spiritual practice in Navrangpura, Ahmedabad.
+                      Dr. Niyati Rana is a BHMS Homeopath, Reiki Master, and Tibetan Lama Fera energy healer with over 2 years of combined homeopathic and spiritual practice in Ahmedabad.
                     </p>
                   </div>
                 </div>

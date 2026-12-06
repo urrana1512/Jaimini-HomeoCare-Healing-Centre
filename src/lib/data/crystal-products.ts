@@ -227,7 +227,7 @@ export const crystalProducts: CrystalProduct[] = [
     ],
     thumbnail: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80",
     shortDesc: "High-vibration gypsum tower that constantly purifies room atmospheres and recharges your other crystals.",
-    description: "Hand-carved skyscraper Selenite tower exhibiting ethereal moon-like luminescence. Selenite never needs cleansing and acts as a self-purifying beacon for home altars, meditation corners, and clinical spaces.",
+    description: "Hand-carved skyscraper Selenite tower exhibiting ethereal moon-like luminescence. Selenite never needs cleansing and acts as a self-purifying beacon for home altars, meditation corners, and personal healing spaces.",
     healingBenefits: [
       "Clears blocked stagnant air and heavy emotional residual grids in rooms",
       "Acts as a universal wireless charger for your crystal jewelry and stones",

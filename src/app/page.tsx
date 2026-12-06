@@ -126,7 +126,7 @@ const testimonialsList = [
 const faqsList = [
   {
     q: "How does homeopathy work, and is it scientifically validated?",
-    a: "Homeopathy operates on the principle of 'like cures like,' stimulating the body's self-healing mechanisms using highly diluted, energized natural remedies. It has been trusted clinically worldwide for over 200 years to successfully treat chronic conditions."
+    a: "Homeopathy operates on the principle of 'like cures like,' stimulating the body's self-healing mechanisms using highly diluted, energized natural remedies. It has been trusted worldwide for over 200 years to support natural, long-term wellbeing."
   },
   {
     q: "Can I combine Reiki and Homeopathy in the same treatment course?",
@@ -184,10 +184,10 @@ export default function HomePage() {
                 </div>
                 <div>
                   <div className="text-xl sm:text-2xl font-heading font-bold text-forest-deep tracking-tight leading-none">
-                    <CounterAnimation target={15} suffix="+" />
+                    <CounterAnimation target={2} suffix="+" />
                   </div>
                   <div className="text-[10px] font-semibold text-gold-text uppercase tracking-[0.16em] mt-1">
-                    Experience
+                    Years Experience
                   </div>
                 </div>
               </div>
@@ -199,7 +199,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <div className="text-xl sm:text-2xl font-heading font-bold text-forest-deep tracking-tight leading-none">
-                    <CounterAnimation target={5000} suffix="+" />
+                    <CounterAnimation target={300} suffix="+" />
                   </div>
                   <div className="text-[10px] font-semibold text-gold-text uppercase tracking-[0.16em] mt-1">
                     Happy Customers
@@ -214,7 +214,7 @@ export default function HomePage() {
                 </div>
                 <div>
                   <div className="text-xl sm:text-2xl font-heading font-bold text-forest-deep tracking-tight leading-none">
-                    <CounterAnimation target={8} suffix="+" />
+                    <CounterAnimation target={6} suffix="+" />
                   </div>
                   <div className="text-[10px] font-semibold text-gold-text uppercase tracking-[0.16em] mt-1">
                     Services
@@ -242,7 +242,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. SERVICES SHOWCASE */}
-      <section className="below-fold-section relative bg-[#F2ECE0]/70 py-20 border-y border-warm-gold/20 overflow-hidden">
+      <section className="below-fold-section relative section-band-fade py-24 overflow-hidden">
         <div aria-hidden="true" className="absolute inset-0 paper-grain opacity-60 pointer-events-none" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center space-y-14">
           <ScrollReveal direction="up" className="space-y-3.5">
@@ -254,7 +254,7 @@ export default function HomePage() {
             </h2>
             <div className="gold-divider w-20 mx-auto" />
             <p className="text-sm md:text-base text-deep-charcoal/75 max-w-xl mx-auto leading-relaxed">
-              Our clinic integrates traditional homeopathic principles with mindful energy guidance. Explore our tailored healing pathways.
+              Our home practice integrates traditional homeopathic principles with mindful energy guidance. Explore our tailored healing pathways.
             </p>
           </ScrollReveal>
 
@@ -352,14 +352,14 @@ export default function HomePage() {
       </section>
 
       {/* 5. STORY AND PHILOSOPHY */}
-      <section className="below-fold-section relative bg-gradient-to-br from-ivory via-[#F5EFE2] to-champagne/45 py-20 border-y border-warm-gold/20 overflow-hidden">
+      <section className="below-fold-section relative section-band-fade py-24 overflow-hidden">
         <div aria-hidden="true" className="absolute inset-0 paper-grain opacity-50 pointer-events-none" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
           <div className="lg:col-span-6 relative">
             <ScrollReveal direction="right" className="relative w-full max-w-[480px] mx-auto aspect-[4/3] rounded-3xl overflow-hidden shadow-premium-medium border border-warm-gold/30 bg-ivory">
               <Image
                 src="/images/services/homeography_remedy.png"
-                alt="Clinic apothecary ambiance"
+                alt="Natural homeopathy remedies and botanicals"
                 fill
                 sizes="(max-w-7xl) 100vw, 480px"
                 className="object-cover"
@@ -551,7 +551,7 @@ export default function HomePage() {
               Cultivate Balance &amp; <br />Calm Vitality
             </h2>
             <p className="text-xs md:text-sm text-ivory/80 leading-relaxed max-w-xl mx-auto">
-              Step onto a personalized, compassionate path to wellbeing. Connect with Dr. Niyati Rana&apos;s clinic in Ahmedabad or via private online consultation.
+              Step onto a personalized, compassionate path to wellbeing. Connect with Dr. Niyati Rana in Ahmedabad or via private online consultation.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
@@ -568,13 +568,13 @@ export default function HomePage() {
                 href="/contact"
                 className="inline-flex items-center justify-center space-x-2 bg-ivory/10 text-ivory font-medium px-8 py-4 rounded-full border border-ivory/25 hover:bg-ivory/15 transition-all duration-300"
               >
-                <span>Visit Our Clinic</span>
+                <span>Connect With Us</span>
                 <ArrowRight size={16} />
               </Link>
             </div>
             
             <div className="pt-5 text-[10px] text-champagne/80 uppercase tracking-[0.2em]">
-              WhatsApp Consultation &bull; Ahmedabad Clinic &bull; Global Video Care
+              WhatsApp Consultation &bull; Home-Based Practice, Ahmedabad &bull; Global Video Care
             </div>
           </div>
         </ScrollReveal>

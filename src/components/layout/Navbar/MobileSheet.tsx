@@ -270,7 +270,7 @@ export default function MobileSheet({
               className="flex items-center justify-center space-x-1.5 h-11 rounded-full bg-ivory border border-forest-green/20 text-forest-deep text-xs font-medium hover:border-forest-green transition-colors"
             >
               <Phone size={13} className="text-forest-green" />
-              <span>Call Clinic</span>
+              <span>Call Now</span>
             </a>
           </div>
 

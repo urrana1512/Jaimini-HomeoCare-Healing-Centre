@@ -22,7 +22,7 @@ const lamaFeraFeatures = [
   },
   {
     title: "Space & Land Purification",
-    desc: "Clearing historical land trauma, heavy resident energy, and geometric stress fields in clinics or homes."
+    desc: "Clearing historical land trauma, heavy resident energy, and geometric stress fields in workspaces or homes."
   }
 ];
 
@@ -175,7 +175,7 @@ export default function LamaFeraPage() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="bg-off-white py-20 border-y border-light-gray/20">
+      <section className="section-band-fade py-24">
         <div className="max-w-4xl mx-auto px-6 text-left space-y-12">
           <div className="text-center space-y-2">
             <h2 className="font-heading text-3xl font-bold text-deep-charcoal">The Session Walkthrough</h2>

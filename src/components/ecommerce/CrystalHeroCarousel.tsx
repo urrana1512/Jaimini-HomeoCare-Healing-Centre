@@ -142,7 +142,7 @@ export default function CrystalHeroCarousel() {
       onMouseLeave={() => setIsHovered(false)}
       onFocusCapture={() => setIsHovered(true)}
       onBlurCapture={() => setIsHovered(false)}
-      className="relative w-full overflow-hidden bg-[#061c15] text-cream-white border-b border-warm-gold/20 shadow-2xl"
+      className="relative w-full overflow-hidden bg-[#061c15] text-cream-white"
     >
       {/* Stacked Cross-Fading Background Images */}
       <div className="relative min-h-[640px] sm:min-h-[700px] lg:min-h-[760px] w-full flex flex-col justify-between">
@@ -178,7 +178,13 @@ export default function CrystalHeroCarousel() {
           {/* Editorial Scrim / Gradient Overlays for Crisp Readability */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#051811]/95 via-[#072219]/75 to-[#051811]/25 hidden lg:block" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#051811]/95 via-[#072219]/75 to-[#051811]/35 lg:hidden" />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#051811]/90 to-transparent" />
+          <div
+            className="absolute inset-x-0 bottom-0 h-28 sm:h-32"
+            style={{
+              background:
+                "linear-gradient(to bottom, rgba(248,244,234,0) 0%, rgba(248,244,234,0.25) 45%, rgba(248,244,234,0.72) 80%, #F8F4EA 100%)",
+            }}
+          />
         </div>
 
         {/* Left & Right Aesthetic Navigation Arrows */}

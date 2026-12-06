@@ -78,8 +78,7 @@ export default function ContactPage() {
                 </a>
                 <div>
                   <div className="flex items-center space-x-2">
-                    <h4 className="font-bold text-deep-charcoal">Clinic Location</h4>
-                    
+                    <h4 className="font-bold text-deep-charcoal">Practice Location</h4>
                   </div>
                   <a
                     href="https://www.google.com/maps/place/Jaimini+Homeocare+%26+Healing+Centre/@23.008198,72.617178,200m/data=!3m1!1e3!4m6!3m5!1s0x395e870ba3a6310f:0x1c562d98662c5ec5!8m2!3d23.0082689!4d72.617337!16s%2Fg%2F11njnjh0wj?hl=en&entry=ttu&g_ep=EgoyMDI2MTEwMi4wIKXMDSoASAFQAw%3D%3D"

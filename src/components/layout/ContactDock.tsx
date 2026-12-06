@@ -21,7 +21,7 @@ interface RadialContactItem {
 const CONTACT_ITEMS: RadialContactItem[] = [
   {
     id: "call",
-    label: "Call Clinic",
+    label: "Call Now",
     href: "tel:+919316356317",
     external: false,
     angleDeg: -90,

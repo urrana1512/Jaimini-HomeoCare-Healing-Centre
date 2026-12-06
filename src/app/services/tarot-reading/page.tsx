@@ -166,7 +166,7 @@ export default function TarotPage() {
       </section>
 
       {/* QUESTION FORMATION GUIDE */}
-      <section className="bg-off-white py-20 border-y border-light-gray/20">
+      <section className="section-band-fade py-24">
         <div className="max-w-4xl mx-auto px-6 space-y-12 text-left">
           <div className="text-center space-y-2">
             <h2 className="font-heading text-3xl font-bold text-deep-charcoal">How to Structure Your Questions</h2>

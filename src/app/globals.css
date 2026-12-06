@@ -142,6 +142,38 @@ nextjs-portal {
   contain-intrinsic-size: auto 560px;
 }
 
+/* Seamless section fades — eliminates hard horizontal borders between page bands */
+.section-band-fade {
+  background: linear-gradient(
+    180deg,
+    #F8F4EA 0%,
+    rgba(234, 223, 198, 0.42) 15%,
+    rgba(234, 223, 198, 0.42) 85%,
+    #F8F4EA 100%
+  );
+}
+
+.section-sage-fade {
+  background: linear-gradient(
+    180deg,
+    #F8F4EA 0%,
+    rgba(196, 214, 198, 0.16) 15%,
+    rgba(196, 214, 198, 0.16) 85%,
+    #F8F4EA 100%
+  );
+}
+
+.section-emerald-fade {
+  background: linear-gradient(
+    180deg,
+    #F8F4EA 0%,
+    #094d39 14%,
+    #0B6B4F 50%,
+    #094d39 86%,
+    #F8F4EA 100%
+  );
+}
+
 /* Scroll cue travelling dot */
 @keyframes scrollCueDot {
   0% {

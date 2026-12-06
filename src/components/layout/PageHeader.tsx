@@ -24,7 +24,7 @@ export default function PageHeader({ title, subtitle, breadcrumbs }: PageHeaderP
   ];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-tr from-[#03231a] via-forest-green to-[#0d3f32] text-cream-white min-h-[340px] sm:min-h-[390px] md:min-h-[440px] lg:min-h-[480px] pt-36 pb-20 md:pt-44 md:pb-24 border-b border-light-gray/10 shadow-premium-soft flex flex-col items-center justify-center text-center">
+    <section className="relative overflow-hidden bg-gradient-to-tr from-[#03231a] via-forest-green to-[#0d3f32] text-cream-white min-h-[340px] sm:min-h-[390px] md:min-h-[440px] lg:min-h-[480px] pt-36 pb-24 md:pt-44 md:pb-28 flex flex-col items-center justify-center text-center">
       {/* Premium glowing bio-field overlays */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.18),transparent_60%)] pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(196,214,198,0.15),transparent_50%)] pointer-events-none" />
@@ -93,6 +93,16 @@ export default function PageHeader({ title, subtitle, breadcrumbs }: PageHeaderP
           </motion.p>
         )}
       </div>
+
+      {/* Smooth Bottom Ivory Fade — avoids hard section seam */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-24 z-10"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(248,244,234,0) 0%, rgba(248,244,234,0.22) 45%, rgba(248,244,234,0.68) 78%, #F8F4EA 100%)",
+        }}
+      />
     </section>
   );
 }

@@ -65,7 +65,7 @@ const servicesOverviewList = [
   },
   {
     name: "Home Visit Services",
-    desc: "Dedicated clinical consultation in the security and comfort of your private residence.",
+    desc: "Dedicated personal consultation in the security and comfort of your private residence.",
     icon: Home,
     color: "text-warm-gold bg-warm-gold/10 border-warm-gold/20",
     href: "/contact",

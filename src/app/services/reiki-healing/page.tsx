@@ -125,7 +125,7 @@ const reikiFaqs = [
     a: "Most patients experience a state of deep relaxation. You may feel gentle warmth, tingling sensations, or waves of peace flowing through your body. Some fall into a deep, restorative sleep during the session."
   },
   {
-    q: "Is Reiki healing backed by clinical validation?",
+    q: "Is Reiki healing supported by holistic research?",
     a: "Reiki is used in over 800 hospitals across the USA and Europe to reduce post-surgery pain, alleviate stress, and lower cardiac heart rates. It is scientifically proven to activate the parasympathetic nervous system."
   },
   {
@@ -234,7 +234,7 @@ export default function ReikiPage() {
       </section>
 
       {/* C. REIKI LEVELS */}
-      <section className="bg-off-white py-20 border-y border-light-gray/20">
+      <section className="section-band-fade py-24">
         <div className="max-w-4xl mx-auto px-6 text-left space-y-12">
           <div className="text-center space-y-2">
             <h2 className="font-heading text-3xl font-bold text-deep-charcoal">Attunement & Training Levels</h2>

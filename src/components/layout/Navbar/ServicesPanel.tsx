@@ -159,7 +159,7 @@ export default function ServicesPanel({
               Not sure where to begin?
             </h3>
             <p className="text-xs text-deep-charcoal/75 leading-relaxed">
-              Speak directly with Dr. Niyati Rana&apos;s clinic to find the approach best suited to your wellbeing goals.
+              Speak directly with Dr. Niyati Rana to find the approach best suited to your wellbeing goals.
             </p>
           </div>
 

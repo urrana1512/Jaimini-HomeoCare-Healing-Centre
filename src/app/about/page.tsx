@@ -36,19 +36,19 @@ import ReviewCardsScroll from "@/components/common/ReviewCardsScroll";
 
 // ORIGINAL constants for Qualifications & Milestones
 const timelineData = [
-  { year: "2008", title: "BHMS Graduation", desc: "Graduated with honors in Bachelor of Homeopathic Medicine and Surgery (BHMS) from a premier university in Gujarat." },
-  { year: "2010", title: "First Independent Clinic", desc: "Established Jaimini Homeocare, focusing on constitutional therapy for metabolic and chronic pediatric ailments." },
-  { year: "2015", title: "Reiki Master Certification", desc: "Completed Level III Master training, introducing subtle energy clearing alongside homeopathic medicine." },
-  { year: "2016", title: "Lama Fera & Spiritual Wisdom", desc: "Trained under Tibetan and Buddhist lineage masters, integrating space clearing and rapid karmic repair." },
-  { year: "2020", title: "Global Online Consultations", desc: "Launched remote consultations, expanding health services to patients across USA, UK, and the Gulf." },
-  { year: "2024", title: "5000+ Relieved Patients", desc: "Celebrating 15+ years of combined practice and thousands of active healing journeys." }
+  { year: "Foundation", title: "BHMS Medical Degree", desc: "Graduated with honors in Bachelor of Homeopathic Medicine and Surgery (BHMS) from a premier university in Gujarat." },
+  { year: "Practice", title: "Home-Based Healing Sanctuary", desc: "Established Jaimini Homeocare from home in Ahmedabad, offering constitutional therapy in a serene, personal setting." },
+  { year: "Energy", title: "Reiki Master Certification", desc: "Completed Level III Master training, introducing gentle energy balancing alongside classical homeopathic medicine." },
+  { year: "Lineage", title: "Lama Fera & Tarot Wisdom", desc: "Trained in traditional Tibetan Lama Fera clearing and reflective Tarot guidance for whole-person clarity." },
+  { year: "Reach", title: "Home Visits & Online Care", desc: "Expanded consultations into peaceful private home sessions across Ahmedabad and remote video calls worldwide." },
+  { year: "Today", title: "2+ Years of Dedicated Care", desc: "Continuing 2+ years of compassionate homeopathic practice and 6+ holistic services centered around personal wellbeing." }
 ];
 
 const credentialsList = [
   {
     title: "BHMS Primary Medical Degree",
     institution: "Government Homeopathic Medical College",
-    details: "5.5-year intensive clinical medical rotation. Registered Homeopathy Practitioner.",
+    details: "5.5-year intensive homeopathic medical training. Registered Homeopathy Practitioner.",
     image: "/images/doctor/bhms_degree.png",
     regNo: "Reg No: G-14285"
   },
@@ -67,7 +67,7 @@ const credentialsList = [
     regNo: "Lineage Cert: LF-0924"
   },
   {
-    title: "Advanced Clinical Homeopathy",
+    title: "Advanced Constitutional Homeopathy",
     institution: "Academy of Classical Homeopathy",
     details: "Specialized post-graduate diploma focusing on chronic autoimmune pathology management.",
     image: "/images/doctor/homeopathy_diploma.png",
@@ -272,8 +272,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 2. ABOUT DR. NIYATI RANA / Personal Story (copied from about-2) */}
-      <section className="bg-white py-20 border-y border-light-gray/20">
+      {/* 2. ABOUT DR. NIYATI RANA / Personal Story */}
+      <section className="section-band-fade py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Side: Secondary representation / symbolic picture */}
           <div className="lg:col-span-5 flex justify-center order-2 lg:order-1">
@@ -303,18 +303,18 @@ export default function AboutPage() {
                 Dr. Niyati Rana believes that every individual has a unique health journey. Her approach focuses on understanding each person&apos;s lifestyle, concerns, and wellness needs to provide personalized guidance.
               </p>
               <p>
-                Initially trained in clinical medical disciplines, she realized that physical manifestations of diseases are deeply tied to emotional residues, environment, and subconscious blockages. To address this, she clinical-certified in Homeopathy and went on to complete lineage master certifications in Usui Reiki healing and Tibetan Lama Fera systems.
+                Initially trained in classical medical disciplines, she realized that physical manifestations of diseases are deeply tied to emotional residues, environment, and subconscious blockages. To address this, she certified in Homeopathy and went on to complete lineage master certifications in Usui Reiki healing and Tibetan Lama Fera systems.
               </p>
               <p>
-                Today, her practice stands as a bridge between scientific biological diagnostics and energy medicine, providing a safe sanctuary for gentle, permanent recovery.
+                Today, her home practice stands as a bridge between scientific biological understanding and gentle energy work, providing a safe sanctuary for compassionate, lasting balance.
               </p>
             </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* 3. MY HEALING PHILOSOPHY (copied from about-2) */}
-      <section className="bg-forest-green text-cream-white py-16 text-center relative overflow-hidden">
+      {/* 3. MY HEALING PHILOSOPHY */}
+      <section className="section-emerald-fade text-cream-white py-24 text-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#ffffff_1.5px,transparent_1.5px)] [background-size:24px_24px]" />
         <div className="max-w-4xl mx-auto px-6 relative z-10 space-y-4">
           <ScrollReveal direction="down">
@@ -399,7 +399,7 @@ export default function AboutPage() {
       </section>
 
       {/* 5. ORIGINAL EXPERIENCE TIMELINE (retained without changes) */}
-      <section className="bg-gradient-to-tr from-cream-white to-sage-green/10 py-20 border-y border-light-gray/20">
+      <section className="section-sage-fade py-24">
         <div className="max-w-4xl mx-auto px-6 text-left space-y-12">
           <div className="text-center space-y-2">
             <h2 className="font-heading text-3xl font-bold text-deep-charcoal">Pathways of Milestones</h2>
@@ -701,7 +701,7 @@ export default function AboutPage() {
               Healthcare support that reaches you.
             </h2>
             <p className="text-xs md:text-sm text-sage-green leading-relaxed max-w-xl">
-              To guarantee the highest standard of personalized patient listening, Dr. Niyati Rana provides direct home consultation visits and clinical support within the familiar comfort of your home, as well as comprehensive remote online video sessions.
+              To guarantee the highest standard of personalized patient listening, Dr. Niyati Rana provides direct home consultation visits and personal care within the familiar comfort of your home, as well as comprehensive remote online video sessions.
             </p>
             
             <div className="grid grid-cols-2 gap-4 text-xs">
@@ -747,7 +747,7 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center space-x-1.5 text-[10px] font-bold text-warm-gold hover:text-white transition-colors"
               >
-                <span>Clinic Sanctuary Location (Satellite View)</span>
+                <span>Practice Sanctuary Location (Satellite View)</span>
                 <ExternalLink size={10} />
               </a>
             </div>
@@ -755,8 +755,8 @@ export default function AboutPage() {
         </ScrollReveal>
       </section>
 
-      {/* 10. GOOGLE REVIEWS & TESTIMONIALS (copied from about-2) */}
-      <section className="bg-off-white py-20 border-y border-light-gray/20">
+      {/* 10. GOOGLE REVIEWS & TESTIMONIALS */}
+      <section className="section-band-fade py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center space-y-12">
           <ScrollReveal direction="up" className="space-y-2">
             <span className="text-[10px] font-bold tracking-widest text-forest-green uppercase block">Patient Feedback</span>

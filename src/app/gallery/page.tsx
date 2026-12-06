@@ -7,7 +7,7 @@ import { FaInstagram, FaPlay, FaHeart, FaComment } from "react-icons/fa";
 import ScrollReveal from "@/components/animations/ScrollReveal";
 import PageHeader from "@/components/layout/PageHeader";
 
-const galleryCategories = ["All", "Homeopathy", "Energy Healing", "Clinic"];
+const galleryCategories = ["All", "Homeopathy", "Energy Healing", "Home Sanctuary"];
 
 const instagramReelsList = [
   {
@@ -56,9 +56,9 @@ const galleryItemsList = [
   {
     id: 1,
     title: "Dr. Niyati Rana Consultation",
-    category: "Clinic",
+    category: "Home Sanctuary",
     image: "/images/doctor/dr_niyati_rana.png",
-    desc: "Personalized deep intake consultation in Navrangpura clinic."
+    desc: "Personalized deep intake consultation with Dr. Niyati Rana."
   },
   {
     id: 2,
@@ -91,16 +91,16 @@ const galleryItemsList = [
   {
     id: 6,
     title: "Healing Space Environment",
-    category: "Clinic",
+    category: "Home Sanctuary",
     image: "/images/services/homeography_remedy.png", // fallback
     desc: "Serene, well-lit spaces designed for patient comfort."
   },
   {
     id: 7,
-    title: "Clinic Consultation Space",
-    category: "Clinic",
+    title: "Home Consultation Space",
+    category: "Home Sanctuary",
     image: "/images/gallery/homeopathy/WhatsApp Image 2026-05-13 at 12.15.51 PM (1).jpeg",
-    desc: "Serene interior layout of the consultation room at Jaimini Healing Centre."
+    desc: "Serene interior layout of the consultation space at Jaimini Healing Centre."
   },
   {
     id: 8,
@@ -119,7 +119,7 @@ const galleryItemsList = [
   {
     id: 10,
     title: "Patient Case Logging",
-    category: "Clinic",
+    category: "Home Sanctuary",
     image: "/images/gallery/homeopathy/WhatsApp Image 2026-05-13 at 12.25.21 PM (1).jpeg",
     desc: "Detailed repertorization documentation matching symptoms to Simillimum."
   },
@@ -146,15 +146,15 @@ const galleryItemsList = [
   },
   {
     id: 14,
-    title: "Dr. Niyati's Reception Desk",
-    category: "Clinic",
+    title: "Dr. Niyati's Consultation Corner",
+    category: "Home Sanctuary",
     image: "/images/gallery/homeopathy/WhatsApp Image 2026-05-13 at 12.25.29 PM (1).jpeg",
-    desc: "Warm, welcoming reception foyer at our Navrangpura wellness clinic."
+    desc: "Warm, welcoming greeting space at our peaceful Ahmedabad wellness sanctuary."
   },
   {
     id: 15,
-    title: "Clinical Certification",
-    category: "Clinic",
+    title: "Professional Certification",
+    category: "Home Sanctuary",
     image: "/images/gallery/homeopathy/WhatsApp Image 2026-05-13 at 12.25.41 PM.jpeg",
     desc: "Professional BHMS registrations and energy healing credentials of Dr. Rana."
   },
@@ -327,8 +327,8 @@ export default function GalleryPage() {
         </div>
       )}
 
-      {/* INSTAGRAM REELS SECTION (TASK 2) */}
-      <section className="mt-24 border-t border-light-gray/25 pt-16">
+      {/* INSTAGRAM REELS SECTION */}
+      <section className="section-band-fade mt-20 py-20">
         <div className="text-center space-y-4 mb-12">
           <ScrollReveal direction="down">
             <span className="text-xs font-semibold tracking-widest text-forest-green uppercase block">Instagram Insights</span>
