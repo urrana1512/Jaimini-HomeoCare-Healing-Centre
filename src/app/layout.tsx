@@ -9,10 +9,6 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Jaimini Homeocare & Healing Centre | Dr. Niyati Rana",
   description: "Premium holistic wellness by Dr. Niyati Rana. Experience complete mind-body-spirit transformation through Homeopathy, Reiki Healing, Lama Fera, Tarot, and Crystal Products.",
-  icons: {
-    icon: "/images/jaimini_logo.png",
-    apple: "/images/jaimini_logo.png",
-  }
 };
 
 export default function RootLayout({

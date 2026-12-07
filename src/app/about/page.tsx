@@ -257,14 +257,14 @@ export default function AboutPage() {
 
           {/* Right: Elegant Image Frame */}
           <div className="lg:col-span-5 flex justify-center">
-            <ScrollReveal direction="left" delay={0.2} className="relative w-full max-w-[380px] aspect-[4/5] rounded-[2.5rem] overflow-hidden border-4 border-white shadow-premium-medium bg-off-white">
-              <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal/20 to-transparent z-10" />
+            <ScrollReveal direction="left" delay={0.2} className="relative w-full max-w-[460px] aspect-[1024/956] rounded-[2rem] overflow-hidden border border-warm-gold/30 shadow-premium-medium bg-ivory">
+              <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/15 to-transparent z-10 pointer-events-none" />
               <Image
-                src="/images/doctor/dr_niyati_rana.png"
-                alt="Dr. Niyati Rana"
+                src="/images/doctor/dr_niyati_about.jpg"
+                alt="Dr. Niyati Rana — Jaimini HomeoCare & Healing Centre"
                 fill
                 priority
-                sizes="(max-w-768px) 100vw, 380px"
+                sizes="(max-w-768px) 100vw, 460px"
                 className="object-cover"
               />
             </ScrollReveal>
