@@ -47,43 +47,6 @@ const activationSteps = [
   { step: "04", title: "Maintenance & Cleansing Guidelines", desc: "A detailed manual is shipped, advising you on how to cleanse your bracelet over amethyst clusters or under moon cycles monthly." }
 ];
 
-const pricingBracelets = [
-  {
-    name: "Standard Auric Shield",
-    price: "₹1,800",
-    desc: "Single-gemstone configuration (e.g. Pure Black Tourmaline or Amethyst) custom programmed.",
-    features: [
-      "Grade A natural gemstones",
-      "Reiki name activation",
-      "Traditional linen storage pouch",
-      "Cleansing instructions booklet"
-    ]
-  },
-  {
-    name: "Chakra Balance Synergy",
-    price: "₹2,500",
-    desc: "Multi-stone layout targeting specific chakra blockages (e.g. Amethyst + Citrine configuration).",
-    features: [
-      "Premium mixed gemstones",
-      "Chakra alignment program",
-      "Birth date coordinate tuning",
-      "1 free energetic recharge after 3 months"
-    ]
-  },
-  {
-    name: "Elite Protection Grid",
-    price: "₹3,800",
-    desc: "High-grade rare crystals with double Reiki Master symbol attunement and spatial space seal.",
-    features: [
-      "Rare high-vibrational stones",
-      "Dual Master symbol seal",
-      "Custom programmed focus intent",
-      "On-demand priority recharge audits",
-      "Includes mini selenite clearing wand"
-    ]
-  }
-];
-
 const crystalFaqs = [
   {
     q: "How do I know which crystal product is suitable for my energy?",
@@ -218,58 +181,6 @@ export default function CrystalsPage() {
                 <div className="space-y-1">
                   <h3 className="text-xs font-bold text-deep-charcoal">{step.title}</h3>
                   <p className="text-[11px] text-medium-gray leading-relaxed">{step.desc}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRICING BRACELETS */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center space-y-12">
-          <ScrollReveal direction="up" className="space-y-2">
-            <h2 className="font-heading text-3xl font-bold text-deep-charcoal">Gemstone Pricing & Options</h2>
-            <div className="gold-divider w-20 mx-auto" />
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 text-left">
-            {pricingBracelets.map((pack, idx) => (
-              <ScrollReveal
-                key={pack.name}
-                direction="up"
-                delay={idx * 0.1}
-                className="bg-white border border-light-gray/40 rounded-3xl p-8 shadow-premium-soft flex flex-col justify-between h-full"
-              >
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="font-heading text-lg font-bold text-deep-charcoal">{pack.name}</h3>
-                    <div className="flex items-baseline space-x-1.5 mt-2">
-                      <span className="text-2xl font-bold text-forest-green">{pack.price}</span>
-                      <span className="text-[10px] text-medium-gray">/ bracelet</span>
-                    </div>
-                    <p className="text-[11px] text-medium-gray mt-2 leading-relaxed">{pack.desc}</p>
-                  </div>
-                  
-                  <ul className="space-y-2.5 border-t border-light-gray/30 pt-6 text-[11px] text-medium-gray">
-                    {pack.features.map((feat) => (
-                      <li key={feat} className="flex items-start space-x-2">
-                        <Check size={12} className="text-forest-green mt-0.5 shrink-0" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-8">
-                  <a
-                    href={`https://wa.me/919316356317?text=Hi%20Dr.%20Niyati,%20I%20am%20interested%20in%20ordering%20the%20${encodeURIComponent(pack.name)}%20crystal%20bracelet.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full text-center text-[11px] font-bold py-3 rounded-full shadow-premium-soft bg-white text-forest-green border border-forest-green/30 hover:bg-sage-green/10 transition-all duration-300"
-                  >
-                    Order Bracelet
-                  </a>
                 </div>
               </ScrollReveal>
             ))}

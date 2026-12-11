@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Activity, ShieldAlert, Sparkles, BookOpen, Clock, ChevronDown, Check, MessageSquare } from "lucide-react";
+import { Activity, ShieldAlert, Sparkles, BookOpen, Clock, ChevronDown, MessageSquare } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ScrollReveal from "@/components/animations/ScrollReveal";
 import PageHeader from "@/components/layout/PageHeader";
@@ -31,46 +31,6 @@ const sessionsOverview = [
   { step: "02", name: "Energetic Symbol Wand Scan", desc: "Using a dedicated crystal/metal symbol wand to scan the energetic bodies and pinpoint heavy local blockage fields." },
   { step: "03", name: "Lineage Symbol Attunement", desc: "Projecting the Buddhist symbols into the Crown, Heart, and Root chakras to initiate rapid negative cord dissolution." },
   { step: "04", name: "The Grid Seal", desc: "Sealing the patient's aura in a golden protective grid, preventing re-attachment of negative cords or local entities." }
-];
-
-const pricingPackages = [
-  {
-    name: "Individual Clearance",
-    price: "₹2,500",
-    period: "Single Session",
-    desc: "Initial scanning and deep negative energy clearing.",
-    features: [
-      "50 minutes session",
-      "Traditional robe setup",
-      "Lineage wand clearing",
-      "Auric shield activation"
-    ]
-  },
-  {
-    name: "Space Clearing (Home/Office)",
-    price: "₹6,000",
-    period: "Per Visit",
-    desc: "Purifying properties of resident stress and historical heavy fields.",
-    features: [
-      "120 minutes onsite clearing",
-      "Land grid activation",
-      "Entity dissolution",
-      "Protection symbols sealed at doors"
-    ]
-  },
-  {
-    name: "Complete Karmic Rebirth",
-    price: "₹8,500",
-    period: "4 Sessions Plan",
-    desc: "For severe chronic ailments and deep ancestral trauma resolution.",
-    features: [
-      "4 individual 60-mins sessions",
-      "Past life scripts dissolution",
-      "DNA grid attunement",
-      "WhatsApp recovery coaching",
-      "Saves ₹1,500 over single sessions"
-    ]
-  }
 ];
 
 const lamaFeraFaqs = [
@@ -194,58 +154,6 @@ export default function LamaFeraPage() {
                 <div className="space-y-1">
                   <h3 className="text-xs font-bold text-deep-charcoal">{session.name}</h3>
                   <p className="text-[11px] text-medium-gray leading-relaxed">{session.desc}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRICING */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center space-y-12">
-          <ScrollReveal direction="up" className="space-y-2">
-            <h2 className="font-heading text-3xl font-bold text-deep-charcoal">Lama Fera Plans</h2>
-            <div className="gold-divider w-20 mx-auto" />
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 text-left">
-            {pricingPackages.map((pack, idx) => (
-              <ScrollReveal
-                key={pack.name}
-                direction="up"
-                delay={idx * 0.1}
-                className="bg-white border border-light-gray/40 rounded-3xl p-8 shadow-premium-soft flex flex-col justify-between h-full"
-              >
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="font-heading text-lg font-bold text-deep-charcoal">{pack.name}</h3>
-                    <div className="flex items-baseline space-x-1.5 mt-2">
-                      <span className="text-2xl font-bold text-forest-green">{pack.price}</span>
-                      <span className="text-[10px] text-medium-gray">/ {pack.period}</span>
-                    </div>
-                    <p className="text-[11px] text-medium-gray mt-2 leading-relaxed">{pack.desc}</p>
-                  </div>
-                  
-                  <ul className="space-y-2.5 border-t border-light-gray/30 pt-6 text-[11px] text-medium-gray">
-                    {pack.features.map((feat) => (
-                      <li key={feat} className="flex items-start space-x-2">
-                        <Check size={12} className="text-forest-green mt-0.5 shrink-0" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-8">
-                  <a
-                    href={`https://wa.me/919316356317?text=Hi%20Dr.%20Niyati,%20I%20am%20interested%20in%20the%20Lama%20Fera%20${encodeURIComponent(pack.name)}.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full text-center text-[11px] font-bold py-3 rounded-full shadow-premium-soft bg-white text-forest-green border border-forest-green/30 hover:bg-sage-green/10 transition-all duration-300"
-                  >
-                    Schedule Clearance
-                  </a>
                 </div>
               </ScrollReveal>
             ))}

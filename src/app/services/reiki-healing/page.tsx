@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Heart, Sparkles, Award, Clock, ChevronDown, Check, Shield, MessageSquare, X, ChevronRight } from "lucide-react";
+import { Heart, Sparkles, Award, Clock, ChevronDown, Shield, MessageSquare, X, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ScrollReveal from "@/components/animations/ScrollReveal";
 import PageHeader from "@/components/layout/PageHeader";
@@ -77,46 +77,6 @@ const reikiLevels = [
   { level: "Level I", title: "Shoden (Self-Healing)", desc: "Focuses on opening the student's energy channels to practice self-healing and provide basic physical touch therapy for close family members." },
   { level: "Level II", title: "Okuden (Distance Healing)", desc: "Introduction of the three sacred Reiki symbols. Empowers distant healing sessions across spatial boundaries and deep mental/emotional correction." },
   { level: "Level III", title: "Shinpiden (Reiki Master)", desc: "Attunement to the Master symbol. Unlocks highest vibrational healing fields and the authority to teach and attune other students." }
-];
-
-const pricingPackages = [
-  {
-    name: "Aura Audit & Cleanse",
-    price: "₹1,200",
-    period: "Single Session",
-    desc: "Introductory session to identify blockages and purify the aura.",
-    features: [
-      "45 minutes session",
-      "Full chakra audit analysis",
-      "Subtle energy cleansing",
-      "Post-session grounding guidelines"
-    ]
-  },
-  {
-    name: "Deep System Alignment",
-    price: "₹3,200",
-    period: "3 Sessions Package",
-    desc: "For dissolving long-standing physical or emotional blocks.",
-    features: [
-      "3 individual 60-mins sessions",
-      "Targeted chakra healing",
-      "Direct emotional trauma support",
-      "Saves ₹400 over single sessions"
-    ]
-  },
-  {
-    name: "Master Chakra Integration",
-    price: "₹6,000",
-    period: "6 Sessions Package",
-    desc: "Complete energetic transformation and biofield shielding.",
-    features: [
-      "6 individual 60-mins sessions",
-      "Complete chakra realignment",
-      "Reiki symbol attunement",
-      "Custom programmed crystal suggestion",
-      "Saves ₹1,200 over single sessions"
-    ]
-  }
 ];
 
 const reikiFaqs = [
@@ -252,58 +212,6 @@ export default function ReikiPage() {
                 <span className="text-xs font-bold text-warm-gold uppercase tracking-wider">{lvl.level}</span>
                 <h3 className="font-heading text-sm font-bold text-deep-charcoal">{lvl.title}</h3>
                 <p className="text-[11px] text-medium-gray leading-relaxed">{lvl.desc}</p>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* D. PRICING */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center space-y-12">
-          <ScrollReveal direction="up" className="space-y-2">
-            <h2 className="font-heading text-3xl font-bold text-deep-charcoal">Session Packages & Pricing</h2>
-            <div className="gold-divider w-20 mx-auto" />
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 text-left">
-            {pricingPackages.map((pack, idx) => (
-              <ScrollReveal
-                key={pack.name}
-                direction="up"
-                delay={idx * 0.1}
-                className="bg-white border border-light-gray/40 rounded-3xl p-8 shadow-premium-soft flex flex-col justify-between h-full"
-              >
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="font-heading text-lg font-bold text-deep-charcoal">{pack.name}</h3>
-                    <div className="flex items-baseline space-x-1.5 mt-2">
-                      <span className="text-2xl font-bold text-forest-green">{pack.price}</span>
-                      <span className="text-[10px] text-medium-gray">/ {pack.period}</span>
-                    </div>
-                    <p className="text-[11px] text-medium-gray mt-2 leading-relaxed">{pack.desc}</p>
-                  </div>
-                  
-                  <ul className="space-y-2.5 border-t border-light-gray/30 pt-6 text-[11px] text-medium-gray">
-                    {pack.features.map((feat) => (
-                      <li key={feat} className="flex items-start space-x-2">
-                        <Check size={12} className="text-forest-green mt-0.5 shrink-0" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-8">
-                  <a
-                    href={`https://wa.me/919316356317?text=Hi%20Dr.%20Niyati,%20I%20am%20interested%20in%20the%20Reiki%20${encodeURIComponent(pack.name)}.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full text-center text-[11px] font-bold py-3 rounded-full shadow-premium-soft bg-white text-forest-green border border-forest-green/30 hover:bg-sage-green/10 transition-all duration-300"
-                  >
-                    Schedule Session
-                  </a>
-                </div>
               </ScrollReveal>
             ))}
           </div>

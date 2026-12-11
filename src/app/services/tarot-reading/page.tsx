@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Compass, Sparkles, BookOpen, Clock, ChevronDown, Check, MessageSquare } from "lucide-react";
+import { Compass, Sparkles, BookOpen, Clock, ChevronDown, MessageSquare } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ScrollReveal from "@/components/animations/ScrollReveal";
 import PageHeader from "@/components/layout/PageHeader";
@@ -26,45 +26,6 @@ const questionGuide = [
   { do: "Phrase questions open-endedly: 'How can I align with my career path?'", dont: "Ask yes/no questions: 'Will I get the job next week?'" },
   { do: "Focus on personal agency: 'What blocks do I need to clear to heal?'", dont: "Ask about third parties: 'Why is my manager behaving this way?'" },
   { do: "Search for constructive advice: 'How can I navigate this challenge?'", dont: "Expect rigid future predictions: 'When will I become rich?'" }
-];
-
-const pricingPackages = [
-  {
-    name: "General Alignment Read",
-    price: "₹1,200",
-    period: "30 Minutes Session",
-    desc: "Quick clarity session focusing on a single life question/spread.",
-    features: [
-      "30 minutes live video call",
-      "Three-Card spread",
-      "Immediate question analysis",
-      "Photographs of cards sent via WhatsApp"
-    ]
-  },
-  {
-    name: "Celtic Cross Deep Dive",
-    price: "₹2,200",
-    period: "60 Minutes Session",
-    desc: "Detailed audit mapping sub-conscious fields and multiple questions.",
-    features: [
-      "60 minutes live video call",
-      "Celtic Cross layout",
-      "Career, relationships & health links",
-      "Programmed crystal suggestions based on aura"
-    ]
-  },
-  {
-    name: "Year Ahead Manifestation",
-    price: "₹4,500",
-    period: "90 Minutes Session",
-    desc: "A thorough month-by-month energetic blueprint audit for the next 12 months.",
-    features: [
-      "90 minutes detailed live video call",
-      "12-Card Year ahead spread",
-      "PDF Summary of monthly focus areas",
-      "Includes 1 custom activated crystal product suggestions"
-    ]
-  }
 ];
 
 const tarotFaqs = [
@@ -188,58 +149,6 @@ export default function TarotPage() {
                 <div className="border-l-4 border-red-500 pl-4 space-y-1">
                   <span className="font-bold text-red-700 block">Rigid Inquiry (Avoid)</span>
                   <p className="text-medium-gray italic">{item.dont}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRICING */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center space-y-12">
-          <ScrollReveal direction="up" className="space-y-2">
-            <h2 className="font-heading text-3xl font-bold text-deep-charcoal">Tarot Pricing Packages</h2>
-            <div className="gold-divider w-20 mx-auto" />
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 text-left">
-            {pricingPackages.map((pack, idx) => (
-              <ScrollReveal
-                key={pack.name}
-                direction="up"
-                delay={idx * 0.1}
-                className="bg-white border border-light-gray/40 rounded-3xl p-8 shadow-premium-soft flex flex-col justify-between h-full"
-              >
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="font-heading text-lg font-bold text-deep-charcoal">{pack.name}</h3>
-                    <div className="flex items-baseline space-x-1.5 mt-2">
-                      <span className="text-2xl font-bold text-forest-green">{pack.price}</span>
-                      <span className="text-[10px] text-medium-gray">/ {pack.period}</span>
-                    </div>
-                    <p className="text-[11px] text-medium-gray mt-2 leading-relaxed">{pack.desc}</p>
-                  </div>
-                  
-                  <ul className="space-y-2.5 border-t border-light-gray/30 pt-6 text-[11px] text-medium-gray">
-                    {pack.features.map((feat) => (
-                      <li key={feat} className="flex items-start space-x-2">
-                        <Check size={12} className="text-forest-green mt-0.5 shrink-0" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-8">
-                  <a
-                    href={`https://wa.me/919316356317?text=Hi%20Dr.%20Niyati,%20I%20am%20interested%20in%20the%20Tarot%20${encodeURIComponent(pack.name)}.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block w-full text-center text-[11px] font-bold py-3 rounded-full shadow-premium-soft bg-white text-forest-green border border-forest-green/30 hover:bg-sage-green/10 transition-all duration-300"
-                  >
-                    Schedule Session
-                  </a>
                 </div>
               </ScrollReveal>
             ))}

@@ -75,54 +75,6 @@ const conditionCategories = [
   }
 ];
 
-const pricingPackages = [
-  {
-    name: "Introductory Intake",
-    price: "₹1,500",
-    period: "Single Session",
-    desc: "In-depth constitutional consultation with Dr. Niyati Rana.",
-    features: [
-      "60-90 minutes assessment",
-      "Constitutional profile setup",
-      "Custom remedy prescription",
-      "1 email follow-up within 15 days"
-    ],
-    recommended: false,
-    cta: "Book Session"
-  },
-  {
-    name: "Standard Healing Plan",
-    price: "₹4,500",
-    period: "3 Months Program",
-    desc: "Complete treatment for chronic metabolic, skin, or joint ailments.",
-    features: [
-      "1 detailed intake session",
-      "3 monthly follow-up audits",
-      "Custom remedy adjustment",
-      "WhatsApp text support & check-ins",
-      "Saves ₹1,000 over single sessions"
-    ],
-    recommended: true,
-    cta: "Select Package"
-  },
-  {
-    name: "Intensive Holistic Support",
-    price: "₹8,000",
-    period: "6 Months Program",
-    desc: "For complex, long-standing autoimmune or multi-system disorders.",
-    features: [
-      "1 detailed intake session",
-      "6 monthly follow-up audits",
-      "Integrated energy/aura diagnosis",
-      "Priority WhatsApp support",
-      "Custom lifestyle & nutrition blueprint",
-      "Saves ₹2,500 over single sessions"
-    ],
-    recommended: false,
-    cta: "Select Package"
-  }
-];
-
 const homeopathyFaqs = [
   {
     q: "Are homeopathic medicines safe for pregnant women and infants?",
@@ -326,70 +278,6 @@ export default function HomeopathyPage() {
           <div className="text-center text-[10px] text-medium-gray flex items-center justify-center space-x-2 bg-white/60 p-3 rounded-xl max-w-sm mx-auto border border-light-gray/30">
             <Info size={12} className="text-forest-green shrink-0" />
             <span>Remedies target constitutional layers. Results vary.</span>
-          </div>
-        </div>
-      </section>
-
-      {/* I. TREATMENT PRICING PACKAGES */}
-      <section className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center space-y-12">
-          <ScrollReveal direction="up" className="space-y-2">
-            <h2 className="font-heading text-3xl font-bold text-deep-charcoal">Treatment Packages & Pricing</h2>
-            <div className="gold-divider w-20 mx-auto" />
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 text-left">
-            {pricingPackages.map((pack, idx) => (
-              <ScrollReveal
-                key={pack.name}
-                direction="up"
-                delay={idx * 0.1}
-                className={`bg-white border rounded-3xl p-8 shadow-premium-soft flex flex-col justify-between relative ${
-                  pack.recommended ? "border-forest-green ring-2 ring-forest-green/20" : "border-light-gray/40"
-                }`}
-              >
-                {pack.recommended && (
-                  <span className="absolute -top-3.5 right-6 bg-forest-green text-cream-white text-[9px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full shadow-premium-soft border border-warm-gold">
-                    Highly Recommended
-                  </span>
-                )}
-                
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="font-heading text-lg font-bold text-deep-charcoal">{pack.name}</h3>
-                    <div className="flex items-baseline space-x-1.5 mt-2">
-                      <span className="text-2xl font-bold text-forest-green">{pack.price}</span>
-                      <span className="text-[10px] text-medium-gray">/ {pack.period}</span>
-                    </div>
-                    <p className="text-[11px] text-medium-gray mt-2 leading-relaxed">{pack.desc}</p>
-                  </div>
-                  
-                  <ul className="space-y-2.5 border-t border-light-gray/30 pt-6 text-[11px] text-medium-gray">
-                    {pack.features.map((feat) => (
-                      <li key={feat} className="flex items-start space-x-2">
-                        <Check size={12} className="text-forest-green mt-0.5 shrink-0" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-8">
-                  <a
-                    href={`https://wa.me/919316356317?text=Hi%20Dr.%20Niyati,%20I%20am%20interested%20in%20the%20Homeopathy%20${encodeURIComponent(pack.name)}.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`block w-full text-center text-[11px] font-bold py-3 rounded-full shadow-premium-soft transition-all duration-300 hover:-translate-y-0.5 ${
-                      pack.recommended
-                        ? "bg-forest-green text-cream-white hover:bg-forest-green/95"
-                        : "bg-white text-forest-green border border-forest-green/30 hover:bg-sage-green/10"
-                    }`}
-                  >
-                    {pack.cta}
-                  </a>
-                </div>
-              </ScrollReveal>
-            ))}
           </div>
         </div>
       </section>
